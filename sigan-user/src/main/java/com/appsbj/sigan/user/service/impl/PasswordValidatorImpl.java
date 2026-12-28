@@ -15,9 +15,9 @@ import java.util.regex.Pattern;
 /**
  * 密码验证器实现类
  * 根据系统配置的密码规则验证密码
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Service
 public class PasswordValidatorImpl implements PasswordValidator {

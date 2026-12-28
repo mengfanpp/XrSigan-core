@@ -10,6 +10,9 @@ import java.util.Map;
 
 /**
  * 根据 {@code app.workflow.enabled} 同步 Flowable 自动配置，避免模块关闭时仍创建 ACT_* 表。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class WorkflowEnvironmentPostProcessor implements EnvironmentPostProcessor {
 

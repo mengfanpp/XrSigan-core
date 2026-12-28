@@ -13,6 +13,9 @@ import java.util.UUID;
 
 /**
  * 解析当前用户的操作者数据范围：超管 → 业务 Resolver 链 → 兜底 PLATFORM。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 public class OperatorScopeResolverChain {

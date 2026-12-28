@@ -5,9 +5,9 @@ import java.util.Collection;
 /**
  * 用户信息接口
  * 用于工作流等模块获取用户信息
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface UserInfo {
     

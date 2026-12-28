@@ -22,9 +22,9 @@ import java.util.stream.Collectors;
 
 /**
  * 操作日志服务实现类
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Service
 @Transactional(propagation = Propagation.REQUIRED)

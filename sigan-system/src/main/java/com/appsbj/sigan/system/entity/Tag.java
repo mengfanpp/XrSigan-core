@@ -13,9 +13,9 @@ import java.util.UUID;
 /**
  * 通用标签/分类实体类
  * 可用于各种业务场景的分类管理，通过 tag_type 区分不同模块
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Entity
 @Table(name = "tags")

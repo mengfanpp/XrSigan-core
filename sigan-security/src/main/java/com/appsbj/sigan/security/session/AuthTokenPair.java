@@ -2,6 +2,9 @@ package com.appsbj.sigan.security.session;
 
 /**
  * 登录令牌对（Access + Refresh）
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class AuthTokenPair {
 

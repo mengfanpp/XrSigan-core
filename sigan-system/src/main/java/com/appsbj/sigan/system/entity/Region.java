@@ -9,6 +9,9 @@ import jakarta.persistence.Table;
 
 /**
  * 行政区划（GB/T 2260 六位码），对应表 {@code region}。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Entity
 @Table(name = "region")

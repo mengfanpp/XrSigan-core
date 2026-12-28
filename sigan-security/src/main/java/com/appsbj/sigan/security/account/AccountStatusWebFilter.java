@@ -21,6 +21,9 @@ import java.io.IOException;
 
 /**
  * Web 管理端账户状态校验：已登录用户若被禁用，立即失效 Session 并跳转登录页。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 public class AccountStatusWebFilter extends OncePerRequestFilter {

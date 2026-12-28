@@ -6,9 +6,9 @@ import java.util.List;
 /**
  * 用户服务接口
  * 用于其他模块（如工作流）获取用户信息
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface UserService {
     

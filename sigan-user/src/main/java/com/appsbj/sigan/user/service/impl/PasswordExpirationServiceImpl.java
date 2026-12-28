@@ -1,11 +1,14 @@
 package com.appsbj.sigan.user.service.impl;
 
+import com.appsbj.sigan.user.api.PasswordExpirationChecker;
 import com.appsbj.sigan.user.entity.User;
+import com.appsbj.sigan.user.repository.UserRepository;
 import com.appsbj.sigan.user.service.PasswordExpirationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
@@ -14,12 +17,12 @@ import java.util.Optional;
 /**
  * 密码过期检查服务实现类
  * 用于检查用户密码是否过期，以及获取密码过期时间配置
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Service
-public class PasswordExpirationServiceImpl implements PasswordExpirationService {
+public class PasswordExpirationServiceImpl implements PasswordExpirationService, PasswordExpirationChecker {
     
     private static final Logger logger = LoggerFactory.getLogger(PasswordExpirationServiceImpl.class);
     
@@ -27,6 +30,20 @@ public class PasswordExpirationServiceImpl implements PasswordExpirationService 
     
     @Autowired(required = false)
     private com.appsbj.sigan.system.service.SystemConfigService systemConfigService;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean isPasswordExpired(String username) {
+        if (username == null || username.isBlank()) {
+            return false;
+        }
+        return userRepository.findByUsername(username)
+                .map(this::isPasswordExpired)
+                .orElse(false);
+    }
     
     /**
      * 检查用户密码是否过期

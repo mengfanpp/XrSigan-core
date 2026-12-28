@@ -18,6 +18,9 @@ import java.io.IOException;
 
 /**
  * Web 管理端单设备校验：当前 HttpSession 中的 sid 须与服务器记录的活跃 sid 一致。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 public class SingleSessionWebFilter extends OncePerRequestFilter {

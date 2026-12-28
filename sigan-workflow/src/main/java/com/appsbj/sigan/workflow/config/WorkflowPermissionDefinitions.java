@@ -8,6 +8,9 @@ import java.util.Map;
 
 /**
  * 流程管理模块相关权限定义（仅在 {@link WorkflowModuleProperties#isEnabled()} 为 true 时注册）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public final class WorkflowPermissionDefinitions {
 

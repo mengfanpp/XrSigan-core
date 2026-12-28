@@ -14,9 +14,9 @@ import java.util.UUID;
 
 /**
  * 审批流程Repository接口
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Repository
 public interface ApprovalProcessRepository extends JpaRepository<ApprovalProcess, UUID> {

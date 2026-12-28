@@ -12,6 +12,9 @@ import java.util.concurrent.ConcurrentMap;
 
 /**
  * 登录防护服务：突发/持续限流、失败锁定（配置来自 Provider，计数优先 Redis）
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Service
 public class LoginProtectionService {

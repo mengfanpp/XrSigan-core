@@ -30,9 +30,9 @@ import java.util.stream.Collectors;
 /**
  * 用户服务实现类
  * 实现 UserService、ApiUserService 和 UserDetailsProvider 接口
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Service
 @Transactional(propagation = Propagation.REQUIRED)

@@ -16,9 +16,9 @@ import java.util.UUID;
  * 用户实体类
  * 注意：所有查询（包括登录）都会自动过滤已删除的用户（status = -1）
  * 已删除的用户不会在正常业务中显示，也不会允许登录
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Entity
 @Table(name = "users")

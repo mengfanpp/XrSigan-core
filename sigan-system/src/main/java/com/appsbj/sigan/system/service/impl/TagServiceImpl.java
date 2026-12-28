@@ -15,9 +15,9 @@ import java.util.UUID;
 
 /**
  * 标签Service实现类
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Service
 @Transactional(propagation = Propagation.REQUIRED)

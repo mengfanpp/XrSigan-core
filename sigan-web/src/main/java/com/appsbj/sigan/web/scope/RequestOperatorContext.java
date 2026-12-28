@@ -7,6 +7,9 @@ import java.util.Optional;
 
 /**
  * 当前 HTTP 请求绑定的 {@link OperatorScope}（由 {@link OperatorScopeInterceptor} 写入）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public final class RequestOperatorContext {
 

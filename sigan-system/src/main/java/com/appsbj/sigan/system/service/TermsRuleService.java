@@ -12,6 +12,9 @@ import java.util.UUID;
 
 /**
  * 条款与规则（管理端与公开列表）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public interface TermsRuleService {
 

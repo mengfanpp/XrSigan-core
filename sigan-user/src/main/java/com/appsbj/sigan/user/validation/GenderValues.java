@@ -5,6 +5,9 @@ import com.appsbj.sigan.user.entity.User;
 
 /**
  * 性别取值：0 女，1 男。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public final class GenderValues {
 

@@ -17,6 +17,9 @@ import java.util.stream.Collectors;
  * UserDetailsProvider 适配器。
  * 注意：必须在事务内完成 roles 加载，并把权限快照到不可变集合，
  * 避免 JWT Filter 在 Session 关闭后触发 LazyInitializationException。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Service
 public class UserDetailsProviderAdapter implements UserDetailsProvider {

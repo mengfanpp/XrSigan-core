@@ -3,9 +3,9 @@ package com.appsbj.sigan.user.entity;
 /**
  * 角色常量类
  * 定义系统预定义角色的代码常量
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class RoleConstants {
     

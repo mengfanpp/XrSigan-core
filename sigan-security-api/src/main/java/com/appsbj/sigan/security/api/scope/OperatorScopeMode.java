@@ -2,6 +2,9 @@ package com.appsbj.sigan.security.api.scope;
 
 /**
  * 操作者数据范围模式（与 URL 操作权限 {@code PermissionFilter} 分离）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public enum OperatorScopeMode {
 

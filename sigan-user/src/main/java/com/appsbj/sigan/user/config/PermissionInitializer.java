@@ -19,9 +19,9 @@ import java.util.*;
 /**
  * 权限初始化器
  * 系统启动时自动刷新权限数据
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Component
 @Order(1) // 确保在系统启动早期执行

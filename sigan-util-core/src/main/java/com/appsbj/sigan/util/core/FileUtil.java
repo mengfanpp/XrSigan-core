@@ -8,9 +8,9 @@ import java.nio.charset.StandardCharsets;
 /**
  * 文件工具类
  * 提供文件相关的工具方法
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class FileUtil {
     

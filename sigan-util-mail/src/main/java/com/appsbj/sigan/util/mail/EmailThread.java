@@ -4,12 +4,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
+ * 异步发送邮件的线程。
  *
- *  EmailThread
- *
- * @author fd.meng
- * @date: 2019/4/10 09:00
- *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class EmailThread extends Thread {
 

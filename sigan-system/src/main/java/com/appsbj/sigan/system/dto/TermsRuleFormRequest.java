@@ -5,6 +5,12 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * 条款与规则表单请求。
+ *
+ * @author XrSigan
+ * @version 2.0.0
+ */
 public class TermsRuleFormRequest {
 
     @NotBlank(message = "标题不能为空")

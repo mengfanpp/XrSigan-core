@@ -29,7 +29,7 @@ import java.util.function.Consumer;
  * 提供 Redis 操作的封装，支持单节点、集群和哨兵模式
  *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Component
 public class RedisUtil {

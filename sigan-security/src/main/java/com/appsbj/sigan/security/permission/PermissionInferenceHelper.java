@@ -6,9 +6,9 @@ import java.util.regex.Pattern;
 /**
  * 权限推断辅助类
  * 提供通用的权限推断逻辑，不包含应用特定的配置
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class PermissionInferenceHelper {
     

@@ -9,9 +9,9 @@ import java.util.UUID;
 
 /**
  * 系统配置实体类
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Entity
 @Table(name = "system_configs")

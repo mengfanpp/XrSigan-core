@@ -5,9 +5,9 @@ import com.appsbj.sigan.base.util.MessageUtil;
 /**
  * 验证异常
  * 当数据验证失败时抛出此异常
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class ValidationException extends RuntimeException {
     

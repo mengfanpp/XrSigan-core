@@ -27,9 +27,9 @@ import java.io.IOException;
 /**
  * JWT认证过滤器
  * 从请求头中提取JWT Token并验证，设置认证信息
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {

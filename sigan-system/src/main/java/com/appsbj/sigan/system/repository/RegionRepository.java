@@ -13,6 +13,9 @@ import java.util.Optional;
 /**
  * 行政区划查询：省级（末四位 0000）、地级（末两位 00 且非省级）、县级（末两位非 00）。
  * 查询使用 JPQL，便于 MySQL / PostgreSQL 共用。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public interface RegionRepository extends JpaRepository<Region, Long> {
 

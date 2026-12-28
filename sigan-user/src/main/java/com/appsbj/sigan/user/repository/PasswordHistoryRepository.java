@@ -11,9 +11,9 @@ import java.util.UUID;
 
 /**
  * 密码历史记录Repository接口
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Repository
 public interface PasswordHistoryRepository extends JpaRepository<PasswordHistory, UUID> {

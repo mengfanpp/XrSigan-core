@@ -13,9 +13,9 @@ import java.awt.image.BufferedImage;
 /**
  * 验证码服务
  * 使用 Kaptcha 生成图片验证码，完全离线
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Service
 public class CaptchaService {

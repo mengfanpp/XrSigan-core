@@ -14,8 +14,8 @@ import java.time.LocalDateTime;
  * - -10 = 禁用（DISABLED）
  * - -1 = 删除（DELETED，逻辑删除）
  *
- *  @author XrSigan
- *  @version 1.0.0
+ * @author XrSigan
+ * @version 2.0.0
  */
 @MappedSuperclass
 public abstract class BaseObj implements StatusManageable {

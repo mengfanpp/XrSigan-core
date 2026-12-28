@@ -11,6 +11,9 @@ import org.springframework.stereotype.Component;
 
 /**
  * Web 表单登录成功后注册单设备会话 sid（在 SuccessHandler 中调用，确保 HttpSession 已就绪）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 public class SingleSessionWebLoginSupport {

@@ -15,6 +15,9 @@ import java.util.UUID;
 
 /**
  * 条款与规则（服务协议、隐私政策、使用条款等）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Entity
 @Table(name = "terms_rules")

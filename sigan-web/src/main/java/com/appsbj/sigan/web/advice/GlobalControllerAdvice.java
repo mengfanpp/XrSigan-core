@@ -23,9 +23,9 @@ import java.util.stream.Collectors;
 /**
  * 全局控制器增强
  * 在所有控制器方法执行前添加通用模型属性
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @ControllerAdvice
 public class GlobalControllerAdvice {

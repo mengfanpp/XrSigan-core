@@ -16,6 +16,9 @@ import org.springframework.web.servlet.HandlerInterceptor;
 /**
  * 管理端请求入口解析 {@link com.appsbj.sigan.security.api.scope.OperatorScope}。
  * 操作权限由 {@code PermissionFilter} 负责；本拦截器仅解析数据范围。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 public class OperatorScopeInterceptor implements HandlerInterceptor {

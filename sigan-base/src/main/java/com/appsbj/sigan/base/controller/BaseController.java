@@ -10,9 +10,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 /**
  * 通用基础控制器
  * 提供跨端共享的基础能力（日志、消息、当前用户等）
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public abstract class BaseController {
 

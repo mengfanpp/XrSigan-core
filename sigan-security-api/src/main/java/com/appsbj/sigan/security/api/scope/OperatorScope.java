@@ -10,6 +10,9 @@ import java.util.UUID;
 /**
  * 当前请求的操作者数据范围。
  * <p>属性键（{@link #getAttribute(String)}）由各业务系统自行定义，底层库不包含业务键名常量。</p>
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public final class OperatorScope {
 

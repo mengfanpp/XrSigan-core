@@ -11,6 +11,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * 条款与规则数据访问。
+ * 查询使用 JPQL，便于 MySQL / PostgreSQL 共用。
+ *
+ * @author XrSigan
+ * @version 2.0.0
+ */
 public interface TermsRuleRepository extends JpaRepository<TermsRule, UUID> {
 
     @Query("""

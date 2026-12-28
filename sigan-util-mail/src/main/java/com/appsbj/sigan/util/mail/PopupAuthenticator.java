@@ -4,12 +4,10 @@ import jakarta.mail.Authenticator;
 import jakarta.mail.PasswordAuthentication;
 
 /**
+ * 邮件认证器，提供用户名与密码。
  *
- *  PopupAuthenticator
- *
- * @author fd.meng
- * @date: 2019/4/10 09:00
- *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class PopupAuthenticator extends Authenticator {
 	protected String username;

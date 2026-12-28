@@ -17,6 +17,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * 行政区划服务实现。
+ *
+ * @author XrSigan
+ * @version 2.0.0
+ */
 @Service
 public class RegionServiceImpl implements RegionService {
 

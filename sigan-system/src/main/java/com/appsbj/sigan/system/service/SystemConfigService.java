@@ -11,7 +11,7 @@ import java.util.UUID;
  * 系统配置服务接口
  *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface SystemConfigService extends BaseService<SystemConfig, UUID> {
     /** 按 key 读取配置，走 Redis 缓存，未命中时查库并回填。 */

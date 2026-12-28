@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
  * 为API路径配置跨域支持，允许移动端和小程序访问
  *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Configuration
 public class CorsConfig {

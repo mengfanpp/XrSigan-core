@@ -23,9 +23,9 @@ import java.util.UUID;
 /**
  * 权限服务实现类
  * 提供基于数据库的权限检查功能
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Service
 public class PermissionServiceImpl extends BaseServiceImpl<Permission, UUID, PermissionRepository> 

@@ -24,6 +24,9 @@ import java.util.Map;
 
 /**
  * 登录防护过滤器：Web / API 登录均按系统配置限流
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 public class LoginProtectionFilter extends OncePerRequestFilter {

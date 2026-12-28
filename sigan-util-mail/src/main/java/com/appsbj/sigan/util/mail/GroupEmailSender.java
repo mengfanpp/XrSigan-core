@@ -7,12 +7,10 @@ import java.util.List;
 import java.util.Objects;
 
 /**
+ * 群发邮件。
  *
- *  GroupEmailSender
- *
- * @author fd.meng
- * @date: 2019/4/10 09:00
- *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class GroupEmailSender {
 	private static final Logger log = LoggerFactory.getLogger(GroupEmailSender.class);

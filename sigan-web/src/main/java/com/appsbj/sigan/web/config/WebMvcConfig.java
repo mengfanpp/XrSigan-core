@@ -16,9 +16,9 @@ import java.util.Set;
 /**
  * Web MVC配置类
  * 注册拦截器等配置
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {

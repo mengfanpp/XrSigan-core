@@ -14,9 +14,9 @@ import java.util.UUID;
 
 /**
  * 用户数据访问接口
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Repository
 public interface UserRepository extends JpaRepository<User, UUID> {
@@ -215,4 +215,30 @@ public interface UserRepository extends JpaRepository<User, UUID> {
                                                 @Param("orgCode") String orgCode, 
                                                 @Param("status") Integer status, 
                                                 Pageable pageable);
+
+    /**
+     * 按角色代码或角色名称查找未删除用户，并加载角色。
+     *
+     * @param roleCode 角色代码或名称
+     * @return 用户列表
+     */
+    @Query("SELECT DISTINCT u FROM User u LEFT JOIN FETCH u.roles r "
+            + "WHERE u.status != -1 AND EXISTS ("
+            + "SELECT 1 FROM User u2 JOIN u2.roles r2 "
+            + "WHERE u2 = u AND (r2.code = :roleCode OR r2.name = :roleCode)) "
+            + "ORDER BY u.createdAt DESC")
+    List<User> findByRoleCode(@Param("roleCode") String roleCode);
+
+    /**
+     * 按部门编码查找未删除用户，并加载角色。
+     * 匹配 {@code orgCode}、{@code orgCode1}、{@code orgCode2}。
+     *
+     * @param orgCode 组织机构编码
+     * @return 用户列表
+     */
+    @Query("SELECT DISTINCT u FROM User u LEFT JOIN FETCH u.roles "
+            + "WHERE u.status != -1 AND "
+            + "(u.orgCode = :orgCode OR u.orgCode1 = :orgCode OR u.orgCode2 = :orgCode) "
+            + "ORDER BY u.createdAt DESC")
+    List<User> findByOrganizationCode(@Param("orgCode") String orgCode);
 }

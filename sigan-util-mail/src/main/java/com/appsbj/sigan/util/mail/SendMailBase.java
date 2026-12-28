@@ -12,12 +12,10 @@ import java.util.Date;
 import java.util.Properties;
 
 /**
+ * 邮件发送基础实现，负责组装 MimeMessage 并连接 SMTP。
  *
- *  SendMailBase
- *
- * @author fd.meng
- * @date: 2019/4/10 09:00
- *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public abstract class SendMailBase {
 

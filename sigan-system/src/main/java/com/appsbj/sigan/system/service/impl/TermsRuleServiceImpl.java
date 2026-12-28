@@ -20,6 +20,12 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * 条款与规则服务实现。
+ *
+ * @author XrSigan
+ * @version 2.0.0
+ */
 @Service
 public class TermsRuleServiceImpl implements TermsRuleService {
 

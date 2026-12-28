@@ -19,9 +19,9 @@ import java.io.IOException;
 /**
  * 基于数据库权限的过滤器
  * 在SecurityFilterChain之前检查用户是否有权限访问请求的URL
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Component
 public class PermissionFilter extends OncePerRequestFilter {

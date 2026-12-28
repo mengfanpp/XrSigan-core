@@ -13,12 +13,10 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
+ * JAXB 对象与 XML 互转工具。
  *
- *  用来进行 对象 和 xml  的互转
- *
- *  @author: mengfd
- *
- *  @date: 2025/5/29 14:02
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class JaxbUtils {
     private static final Map<Class<?>, JAXBContext> CONTEXT_CACHE = new ConcurrentHashMap<>();

@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
  * 根路径重定向控制器。
  * 当 {@code app.portal.serves-home=true} 时由门户直接承接 {@code /}，本控制器不加载。
  * 否则优先使用 {@code app.home.redirect}；未配置时跳转到管理端首页。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @ConditionalOnProperty(prefix = "app.portal", name = "serves-home", havingValue = "false", matchIfMissing = true)
 @Controller

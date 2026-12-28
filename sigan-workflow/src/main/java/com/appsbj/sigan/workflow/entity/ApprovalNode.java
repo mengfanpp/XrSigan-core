@@ -13,9 +13,9 @@ import java.util.UUID;
 
 /**
  * 审批节点实体类
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Entity
 @Table(name = "approval_nodes")

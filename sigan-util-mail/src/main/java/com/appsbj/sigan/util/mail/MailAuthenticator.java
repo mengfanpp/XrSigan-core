@@ -4,12 +4,10 @@ import jakarta.mail.Authenticator;
 import jakarta.mail.PasswordAuthentication;
 
 /**
+ * SMTP 认证器。
  *
- *  MailAuthenticator
- *
- * @author fd.meng
- * @date: 2019/4/10 09:00
- *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class MailAuthenticator extends Authenticator {
 	private String username = null;

@@ -5,9 +5,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 /**
  * 密码验证规则配置
  * 用于系统配置中存储密码规则的JSON格式
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class PasswordRuleConfig {
     

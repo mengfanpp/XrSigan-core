@@ -3,9 +3,9 @@ package com.appsbj.sigan.user.service;
 /**
  * 密码验证器接口
  * 根据系统配置的密码规则验证密码
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface PasswordValidator {
     

@@ -4,12 +4,10 @@ import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMultipart;
 
 /**
+ * 普通文本/HTML 邮件发送实现。
  *
- *  SendMail
- *
- * @author fd.meng
- * @date: 2019/4/10 09:00
- *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class SendMail extends SendMailBase {
 	public SendMail(String smtpHost, String username, String password, String smtpPort) {

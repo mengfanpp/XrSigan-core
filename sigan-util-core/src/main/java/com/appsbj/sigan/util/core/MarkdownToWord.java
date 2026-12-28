@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 
 /**
  * Markdown 转 Word 文档工具类
- * 
+ *
  * <p>功能说明：</p>
  * <ul>
  *   <li>支持将 Markdown 格式文件转换为 Word (.docx) 格式</li>
@@ -21,34 +21,34 @@ import java.util.regex.Pattern;
  *   <li>支持加粗文本（**text**）</li>
  *   <li>支持普通段落</li>
  * </ul>
- * 
+ *
  * <p>使用方法：</p>
  * <pre>{@code
  * // 方式1：命令行运行
  * java -cp sigan-util-core.jar com.appsbj.sigan.util.core.MarkdownToWord input.md output.docx
- * 
+ *
  * // 方式2：在代码中调用
  * MarkdownToWord.convert("input.md", "output.docx");
  * }</pre>
- * 
+ *
  * <p>参数说明：</p>
  * <ul>
  *   <li>第一个参数：输入的 Markdown 文件路径（必需）</li>
  *   <li>第二个参数：输出的 Word 文件路径（可选，默认为输入文件名.docx）</li>
  * </ul>
- * 
+ *
  * <p>示例：</p>
  * <pre>{@code
  * // 指定输入和输出文件
  * java MarkdownToWord document.md document.docx
- * 
+ *
  * // 只指定输入文件，输出文件自动生成
  * java MarkdownToWord document.md
  * // 将生成 document.docx
  * }</pre>
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class MarkdownToWord {
 

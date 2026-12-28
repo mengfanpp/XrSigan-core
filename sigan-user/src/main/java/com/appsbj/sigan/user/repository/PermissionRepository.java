@@ -14,7 +14,7 @@ import java.util.UUID;
  * 权限Repository接口
  *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Repository
 public interface PermissionRepository extends JpaRepository<Permission, UUID> {

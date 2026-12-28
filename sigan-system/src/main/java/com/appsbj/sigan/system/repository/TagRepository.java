@@ -12,9 +12,9 @@ import java.util.UUID;
 
 /**
  * 标签Repository接口
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Repository
 public interface TagRepository extends JpaRepository<Tag, UUID> {

@@ -8,6 +8,9 @@ import java.util.Map;
 
 /**
  * XrSigan 内置后台菜单权限（仪表盘、系统管理等）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 @Order(0)

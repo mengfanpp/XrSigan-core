@@ -6,9 +6,9 @@ import java.util.Map;
 /**
  * 权限配置提供者接口
  * 应用层需要实现此接口，提供应用特定的权限配置
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface PermissionConfigProvider {
     

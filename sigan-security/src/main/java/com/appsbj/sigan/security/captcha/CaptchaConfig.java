@@ -10,9 +10,9 @@ import java.util.Properties;
 /**
  * Kaptcha 验证码配置
  * 完全离线，无需外部资源
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Configuration
 public class CaptchaConfig {

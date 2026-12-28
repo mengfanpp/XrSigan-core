@@ -14,6 +14,9 @@ import java.io.IOException;
 
 /**
  * 登录失败处理器：记录失败次数，并在账户锁定时返回明确提示
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 public class LoginAuthenticationFailureHandler extends SimpleUrlAuthenticationFailureHandler {

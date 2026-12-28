@@ -6,7 +6,10 @@ import java.util.Map;
 
 /**
  * 扩展后台侧边栏菜单权限。各应用模块实现此接口并注册为 Spring Bean，
- * 无需修改 sigan-lib 即可增加菜单项。
+ * 无需修改 XrSigan Core 即可增加菜单项。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public interface MenuPermissionContributor {
 

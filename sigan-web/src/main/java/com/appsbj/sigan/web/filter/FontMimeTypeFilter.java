@@ -11,9 +11,9 @@ import java.io.IOException;
 /**
  * 字体文件MIME类型过滤器
  * 确保字体文件使用正确的Content-Type响应头，解决浏览器字体解析错误
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Component
 @Order(1)

@@ -7,6 +7,9 @@ import java.util.regex.Pattern;
 
 /**
  * 条款 slug：小写字母、数字、连字符，用于公开 URL（如 user-agreement）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public final class TermsRuleSlugUtil {
 

@@ -8,9 +8,9 @@ import java.util.List;
 /**
  * 基础服务接口
  * 提供通用的CRUD操作和日志记录
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface BaseService<T, ID> {
     

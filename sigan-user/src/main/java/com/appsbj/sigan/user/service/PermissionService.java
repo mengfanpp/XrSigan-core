@@ -10,9 +10,9 @@ import java.util.UUID;
 /**
  * 权限服务接口
  * 提供基于数据库的权限检查功能
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface PermissionService extends BaseService<Permission, UUID>, PermissionChecker {
     

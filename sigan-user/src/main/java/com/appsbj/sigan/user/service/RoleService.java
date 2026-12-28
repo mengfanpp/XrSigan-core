@@ -10,9 +10,9 @@ import java.util.UUID;
 
 /**
  * 角色服务接口
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface RoleService extends BaseService<Role, UUID> {
 

@@ -20,9 +20,9 @@ import java.util.function.Function;
 /**
  * JWT工具类
  * 用于生成和验证JWT Token
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Component
 public class JwtUtil {

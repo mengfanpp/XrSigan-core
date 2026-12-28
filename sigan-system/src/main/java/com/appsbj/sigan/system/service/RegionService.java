@@ -10,6 +10,9 @@ import java.util.Optional;
 
 /**
  * 行政区划（省 / 市 / 县查询与展示名拼接）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public interface RegionService {
 

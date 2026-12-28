@@ -14,9 +14,9 @@ import javax.sql.DataSource;
 
 /**
  * Flowable 工作流引擎配置
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Configuration
 @ConditionalOnProperty(prefix = "app.workflow", name = "enabled", havingValue = "true")

@@ -19,6 +19,9 @@ import java.util.concurrent.ConcurrentMap;
 /**
  * 统一签发/刷新 JWT，并在启用单设备限制时写入 sid 与会话注册。
  * 支持 Refresh Token 吊销（登出 / 旋转后拉黑）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Service
 public class AuthTokenService {

@@ -14,9 +14,9 @@ import java.util.UUID;
 
 /**
  * 操作日志数据访问层
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Repository
 public interface OperationLogRepository extends JpaRepository<OperationLog, UUID> {

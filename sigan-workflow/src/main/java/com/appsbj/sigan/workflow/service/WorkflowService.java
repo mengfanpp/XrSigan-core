@@ -4,9 +4,9 @@ import java.util.Map;
 
 /**
  * 工作流服务接口（通用）
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface WorkflowService {
     /**

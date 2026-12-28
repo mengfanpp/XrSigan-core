@@ -7,6 +7,9 @@ import java.io.IOException;
 
 /**
  * 请求门禁。社区版默认放行；企业 overlay 可提供授权实现。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public interface RequestGate {
 

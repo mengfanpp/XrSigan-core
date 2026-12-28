@@ -9,9 +9,9 @@ import java.util.UUID;
 
 /**
  * 标签Service接口
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface TagService extends BaseService<Tag, UUID> {
     

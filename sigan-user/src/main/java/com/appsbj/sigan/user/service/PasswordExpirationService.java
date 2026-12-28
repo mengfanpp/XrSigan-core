@@ -7,9 +7,9 @@ import java.time.LocalDateTime;
 /**
  * 密码过期检查服务接口
  * 用于检查用户密码是否过期，以及获取密码过期时间配置
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface PasswordExpirationService {
     

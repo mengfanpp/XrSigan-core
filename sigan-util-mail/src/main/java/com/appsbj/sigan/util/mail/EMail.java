@@ -1,12 +1,10 @@
 package com.appsbj.sigan.util.mail;
 
 /**
+ * 邮件内容对象，保存收件人、主题与正文。
  *
- *  EMail
- *
- * @author fd.meng
- * @date: 2019/4/10 09:00
- *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class EMail {
 	private String touser = "";

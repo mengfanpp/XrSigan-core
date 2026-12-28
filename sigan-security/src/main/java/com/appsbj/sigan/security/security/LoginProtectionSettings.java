@@ -7,6 +7,9 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * 登录限流配置（存于 system_configs.login.ratelimit.config）
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class LoginProtectionSettings {

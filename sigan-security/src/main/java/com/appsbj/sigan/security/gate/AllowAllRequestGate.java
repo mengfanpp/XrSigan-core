@@ -8,6 +8,9 @@ import org.springframework.stereotype.Component;
 
 /**
  * 社区版默认门禁：一律放行。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 @ConditionalOnMissingBean(RequestGate.class)

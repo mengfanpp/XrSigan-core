@@ -24,7 +24,7 @@ import java.util.regex.Pattern;
  * 自动记录管理端（SSR / Admin API）用户操作，并解析模块与资源 ID。
  *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Component
 public class OperationLogInterceptor implements HandlerInterceptor {

@@ -1,6 +1,6 @@
 package com.appsbj.sigan.security.security;
 
-import com.appsbj.sigan.user.api.UserService;
+import com.appsbj.sigan.user.api.PasswordExpirationChecker;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,106 +17,121 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
 /**
- * 密码过期检查过滤器
- * 如果用户密码已过期，强制跳转到修改密码页面
- * 
+ * 密码过期检查过滤器。
+ * 已登录用户若密码过期，API 返回 {@code PasswordExpired}，页面请求跳转到改密页。
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Component
 public class PasswordExpirationFilter extends OncePerRequestFilter {
-    
+
     private static final Logger logger = LoggerFactory.getLogger(PasswordExpirationFilter.class);
-    
+
     @Autowired(required = false)
-    private UserService userService;
-    
+    private PasswordExpirationChecker passwordExpirationChecker;
+
     @Value("${app.security.admin-base-path:/console}")
     private String adminBasePath;
-    
-    /**
-     * 允许访问的路径（不需要检查密码过期）
-     */
-    private String[] getAllowedPaths() {
-        return new String[]{
-            adminBasePath + "/login",
-            adminBasePath + "/logout",
-            adminBasePath + "/forgot-password",
-            "/.well-known/",
-            "/api/",
-            "/css/",
-            "/js/",
-            "/fonts/",
-            "/images/",
-            "/favicon.ico",
-            "/swagger-ui/",
-            "/v3/api-docs/",
-            "/error"
-        };
-    }
-    
+
     @Override
-    protected void doFilterInternal(HttpServletRequest request, 
-                                   HttpServletResponse response, 
+    protected void doFilterInternal(HttpServletRequest request,
+                                   HttpServletResponse response,
                                    FilterChain filterChain) throws ServletException, IOException {
-        
-        // 如果 UserService 未配置，跳过检查
-        if (userService == null) {
+
+        if (passwordExpirationChecker == null) {
             filterChain.doFilter(request, response);
             return;
         }
-        
-        String requestPath = request.getRequestURI();
-        
-        // 检查是否在允许的路径中
-        if (isAllowedPath(requestPath)) {
+
+        if (isAllowedRequest(request)) {
             filterChain.doFilter(request, response);
             return;
         }
-        
-        // 检查是否是修改密码相关的路径
-        if (requestPath.startsWith(adminBasePath + "/profile/change-password") || 
-            requestPath.startsWith(adminBasePath + "/profile/save-password")) {
-            filterChain.doFilter(request, response);
-            return;
-        }
-        
-        // 获取当前认证用户
+
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated() || 
+        if (authentication == null || !authentication.isAuthenticated() ||
             "anonymousUser".equals(authentication.getPrincipal())) {
             filterChain.doFilter(request, response);
             return;
         }
-        
+
         try {
             String username = authentication.getName();
-            com.appsbj.sigan.user.api.UserInfo userInfo = userService.findByUsername(username);
-            
-            // 注意：这里需要 PasswordExpirationService 来判断密码是否过期
-            // 由于 PasswordExpirationService 在 sigan-user 模块中，这里暂时跳过
-            // 实际使用时，可以通过接口或事件机制来实现
-            // if (userInfo != null && passwordExpirationService.isPasswordExpired(userInfo)) {
-            //     logger.info("密码已过期，强制跳转到修改密码页面 - 用户: {}", username);
-            //     response.sendRedirect(adminBasePath + "/profile/change-password?expired=true");
-            //     return;
-            // }
+            if (passwordExpirationChecker.isPasswordExpired(username)) {
+                logger.info("密码已过期，强制修改密码 - 用户: {}", username);
+                rejectExpired(request, response);
+                return;
+            }
         } catch (Exception e) {
             logger.error("检查密码过期状态失败", e);
         }
-        
+
         filterChain.doFilter(request, response);
     }
-    
-    /**
-     * 检查路径是否在允许列表中
-     */
-    private boolean isAllowedPath(String path) {
-        for (String allowedPath : getAllowedPaths()) {
-            if (path.startsWith(allowedPath)) {
-                return true;
+
+    private void rejectExpired(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        if (isApiRequest(request)) {
+            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().write(
+                    "{\"success\":false,\"message\":\""
+                            + PasswordExpirationConstants.MESSAGE
+                            + "\",\"errorCode\":\""
+                            + PasswordExpirationConstants.ERROR_CODE
+                            + "\"}");
+            return;
+        }
+        response.sendRedirect(request.getContextPath() + adminBasePath + "/profile?expired=true");
+    }
+
+    private boolean isAllowedRequest(HttpServletRequest request) {
+        String path = servletPath(request);
+        String method = request.getMethod();
+
+        if (path.startsWith("/api/v1/auth/") || path.equals("/api/v1/auth")
+                || path.startsWith("/api/v1/public/")
+                || path.equals("/api/v1/admin/bootstrap")
+                || path.startsWith("/api/v1/admin/bootstrap/")
+                || path.equals("/api/v1/admin/profile/meta")
+                || path.equals("/api/v1/admin/profile/change-password")
+                || path.startsWith("/api/v1/terms-rules/")
+                || path.startsWith("/api/v1/regions/")
+                || path.startsWith("/.well-known/")
+                || path.startsWith("/css/")
+                || path.startsWith("/js/")
+                || path.startsWith("/fonts/")
+                || path.startsWith("/images/")
+                || path.equals("/favicon.ico")
+                || path.startsWith("/swagger-ui/")
+                || path.startsWith("/v3/api-docs/")
+                || path.equals("/error")) {
+            return true;
+        }
+
+        if (path.equals("/api/v1/admin/profile") && "GET".equalsIgnoreCase(method)) {
+            return true;
+        }
+
+        return path.startsWith(adminBasePath + "/login")
+                || path.startsWith(adminBasePath + "/logout")
+                || path.startsWith(adminBasePath + "/forgot-password")
+                || path.startsWith(adminBasePath + "/profile");
+    }
+
+    private boolean isApiRequest(HttpServletRequest request) {
+        return servletPath(request).startsWith("/api/");
+    }
+
+    private String servletPath(HttpServletRequest request) {
+        String path = request.getServletPath();
+        if (path == null || path.isEmpty()) {
+            path = request.getRequestURI();
+            String contextPath = request.getContextPath();
+            if (contextPath != null && !contextPath.isEmpty() && path.startsWith(contextPath)) {
+                path = path.substring(contextPath.length());
             }
         }
-        return false;
+        return path == null ? "" : path;
     }
 }

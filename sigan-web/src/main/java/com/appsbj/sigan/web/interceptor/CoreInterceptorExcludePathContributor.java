@@ -9,7 +9,10 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * sigan-lib 内置排除路径：静态资源、登录页、错误页等。
+ * XrSigan Core 内置排除路径：静态资源、登录页、错误页等。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 @Order(0)

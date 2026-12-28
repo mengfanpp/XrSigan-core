@@ -10,12 +10,10 @@ import java.util.ResourceBundle;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
+ * 读取 classpath 下 mail.properties，并对加密的邮箱账号与密码解密。
  *
- *  EmailProperties
- *
- * @author fd.meng
- * @date: 2019/4/10 09:00
- *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public final class EmailProperties {
 

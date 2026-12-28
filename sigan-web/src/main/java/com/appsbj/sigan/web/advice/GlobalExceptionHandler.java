@@ -22,9 +22,9 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 /**
  * 全局异常处理器
  * 统一处理所有Controller抛出的异常
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @ControllerAdvice
 public class GlobalExceptionHandler {

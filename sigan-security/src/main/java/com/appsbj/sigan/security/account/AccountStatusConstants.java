@@ -2,6 +2,9 @@ package com.appsbj.sigan.security.account;
 
 /**
  * 账户状态校验常量：禁用账号在后续请求中强制失效。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public final class AccountStatusConstants {
 

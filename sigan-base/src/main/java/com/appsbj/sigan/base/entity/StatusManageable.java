@@ -3,14 +3,14 @@ package com.appsbj.sigan.base.entity;
 /**
  * 状态管理接口
  * 实现此接口的实体支持状态管理（启用、禁用、删除等）
- * 
+ *
  * 状态定义：
  * - 0 = 启用（ENABLED）
  * - -10 = 禁用（DISABLED）
  * - -1 = 删除（DELETED，逻辑删除）
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface StatusManageable {
     

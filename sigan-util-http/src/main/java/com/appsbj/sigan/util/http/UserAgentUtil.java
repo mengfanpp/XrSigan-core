@@ -14,6 +14,9 @@ import java.util.Locale;
  * User-Agent 相关工具类
  *
  * <p>提供设备类型判断、User-Agent 脱敏等功能，避免在业务代码中重复实现。</p>
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public final class UserAgentUtil {
 

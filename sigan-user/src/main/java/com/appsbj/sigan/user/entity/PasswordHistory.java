@@ -8,9 +8,9 @@ import java.util.UUID;
 /**
  * 密码历史记录实体类
  * 用于记录用户修改密码的历史，防止使用最近N次修改过的密码
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Entity
 @Table(name = "password_history", indexes = {

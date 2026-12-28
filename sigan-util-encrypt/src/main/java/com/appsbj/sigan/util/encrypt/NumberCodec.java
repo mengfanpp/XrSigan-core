@@ -1,7 +1,10 @@
 package com.appsbj.sigan.util.encrypt;
 
 /**
- * Big-endian integer codec and hex helpers.
+ * 大端整数编解码与十六进制转换工具。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public final class NumberCodec {
 

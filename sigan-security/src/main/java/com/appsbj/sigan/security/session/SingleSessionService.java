@@ -14,6 +14,9 @@ import java.util.concurrent.ConcurrentMap;
 /**
  * 单设备登录会话管理：按渠道（Web / API）各自保留一个有效会话凭证，渠道之间互不影响。
  * 计数优先 Redis，不可用时回退内存（单节点有效）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Service
 public class SingleSessionService {

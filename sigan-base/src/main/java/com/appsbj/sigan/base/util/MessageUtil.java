@@ -5,9 +5,9 @@ import java.text.MessageFormat;
 /**
  * 消息格式化工具类
  * 提供消息格式化等工具方法
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class MessageUtil {
     

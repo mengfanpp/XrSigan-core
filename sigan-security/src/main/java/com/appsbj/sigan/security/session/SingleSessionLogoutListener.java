@@ -7,6 +7,9 @@ import org.springframework.stereotype.Component;
 
 /**
  * 登出时清除活跃会话记录
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 public class SingleSessionLogoutListener {

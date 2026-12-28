@@ -8,6 +8,9 @@ import org.springframework.stereotype.Component;
 /**
  * 登录成功事件监听：清除失败记录。
  * Web 单设备 sid 注册见 {@link com.appsbj.sigan.security.session.SingleSessionWebLoginSupport}（SuccessHandler 中调用）。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Component
 public class LoginAuthenticationEventListener {

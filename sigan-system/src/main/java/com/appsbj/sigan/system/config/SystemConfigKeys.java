@@ -2,6 +2,9 @@ package com.appsbj.sigan.system.config;
 
 /**
  * 系统配置常用键名
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public final class SystemConfigKeys {
 

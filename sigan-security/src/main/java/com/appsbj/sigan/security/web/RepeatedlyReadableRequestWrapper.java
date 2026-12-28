@@ -15,6 +15,9 @@ import java.nio.charset.StandardCharsets;
 /**
  * 缓存请求体，允许 InputStream / Reader 被多次读取。
  * 用于过滤器预读 JSON（如 API 登录限流）后仍交给 Controller 解析。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class RepeatedlyReadableRequestWrapper extends HttpServletRequestWrapper {
 

@@ -11,9 +11,9 @@ import java.util.stream.Collectors;
 /**
  * UserInfo 适配器类
  * 将 User 实体转换为 UserInfo 接口实现
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class UserInfoAdapter implements UserInfo {
     

@@ -13,9 +13,9 @@ import java.util.UUID;
 /**
  * 通用审批记录实体类
  * 用于记录各种业务类型的审批流程
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Entity
 @Table(name = "approval_records")

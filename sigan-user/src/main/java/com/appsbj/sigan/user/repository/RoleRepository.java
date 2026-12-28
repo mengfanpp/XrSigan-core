@@ -14,9 +14,9 @@ import java.util.UUID;
 
 /**
  * 角色数据访问层
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Repository
 public interface RoleRepository extends JpaRepository<Role, UUID> {

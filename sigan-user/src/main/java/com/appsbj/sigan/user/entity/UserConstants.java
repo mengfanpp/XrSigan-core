@@ -3,9 +3,9 @@ package com.appsbj.sigan.user.entity;
 /**
  * 用户常量类
  * 定义用户相关的常量
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class UserConstants {
     

@@ -18,9 +18,9 @@ import java.io.IOException;
 /**
  * 登录验证码过滤器
  * 在 Spring Security 认证之前验证验证码
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Component
 public class LoginCaptchaFilter extends OncePerRequestFilter {

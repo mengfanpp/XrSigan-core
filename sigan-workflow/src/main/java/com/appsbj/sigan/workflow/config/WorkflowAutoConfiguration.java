@@ -7,6 +7,9 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 /**
  * 流程管理模块启用时的 JPA 扫描配置。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 @Configuration
 @ConditionalOnProperty(prefix = "app.workflow", name = "enabled", havingValue = "true")

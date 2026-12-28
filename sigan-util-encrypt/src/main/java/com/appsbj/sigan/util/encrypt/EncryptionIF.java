@@ -1,7 +1,10 @@
 package com.appsbj.sigan.util.encrypt;
 
 /**
- * Common contract for string encryptors used by XrSigan utilities.
+ * 字符串加解密器的公共接口。
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public interface EncryptionIF {
 

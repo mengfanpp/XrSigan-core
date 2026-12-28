@@ -7,12 +7,15 @@ import java.nio.charset.StandardCharsets;
 import java.nio.charset.UnsupportedCharsetException;
 
 /**
- * TEA block cipher in CBC mode.
+ * TEA 分组密码，CBC 模式。
  * <p>
- * Wire format is little-endian 32-bit words, an 8-byte IV prefix, zero padding
- * to an 8-byte boundary with an extra block when the plaintext length is
- * already aligned, and lowercase hex output. {@code encryption.key} may
- * override the built-in default key.
+ * 线上格式为小端 32 位字、8 字节 IV 前缀、按 8 字节对齐的零填充
+ * （明文长度已对齐时额外补一块），以及小写十六进制输出。
+ * {@code encryption.key} 可覆盖内置默认密钥。
+ * </p>
+ *
+ * @author XrSigan
+ * @version 2.0.0
  */
 public class TEAEncryption implements EncryptionIF {
 

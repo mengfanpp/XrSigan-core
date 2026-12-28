@@ -17,13 +17,13 @@ import java.util.Optional;
 /**
  * 基础服务实现类
  * 提供通用的CRUD操作和日志记录
- * 
+ *
  * 使用泛型约束确保实体支持状态管理（启用、禁用、删除）：
  * - T extends BaseObj: 实体必须继承BaseObj
  * - T implements StatusManageable: 实体必须实现StatusManageable接口
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public abstract class BaseServiceImpl<T extends BaseObj & StatusManageable, ID, R extends JpaRepository<T, ID>> implements BaseService<T, ID> {
     

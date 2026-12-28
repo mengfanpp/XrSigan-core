@@ -3,9 +3,9 @@ package com.appsbj.sigan.security.api.permission;
 /**
  * 权限检查接口
  * 用于检查用户是否拥有指定权限
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public interface PermissionChecker {
     

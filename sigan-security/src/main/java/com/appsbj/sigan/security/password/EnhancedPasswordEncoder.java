@@ -12,15 +12,15 @@ import java.security.NoSuchAlgorithmException;
 /**
  * 密码加密工具类
  * 支持SHA-256前端加密 + BCrypt后端存储的双重加密方案
- * 
+ *
  * 工作流程：
  * 1. 前端使用SHA-256加密密码后传输
  * 2. 后端识别SHA-256格式（64位十六进制字符串）
- * 3. 存储时：如果密码是SHA-256格式，先用SHA-256加密，再用BCrypt加密存储
- * 4. 验证时：前端传SHA-256密码，后端先用SHA-256加密，再用BCrypt验证
- * 
+ * 3. 存储时：SHA-256 格式直接 BCrypt；明文先 SHA-256 再 BCrypt
+ * 4. 验证时：SHA-256 格式直接 BCrypt 校验；明文先 SHA-256 再校验
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 public class EnhancedPasswordEncoder implements PasswordEncoder {
     
@@ -94,12 +94,7 @@ public class EnhancedPasswordEncoder implements PasswordEncoder {
         }
         
         String password = rawPassword.toString();
-        
-        // 如果密码已经是BCrypt格式，直接返回
-        if (password.startsWith("$2a$") || password.startsWith("$2b$") || password.startsWith("$2y$")) {
-            return password;
-        }
-        
+
         // 如果密码是SHA-256格式（64位十六进制），直接用BCrypt加密
         // 如果密码是明文，先用SHA-256加密，再用BCrypt加密
         String passwordToEncode;

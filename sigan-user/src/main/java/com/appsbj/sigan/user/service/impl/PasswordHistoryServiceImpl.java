@@ -19,9 +19,9 @@ import java.util.UUID;
 /**
  * 密码历史记录服务实现类
  * 用于记录和管理用户密码修改历史，防止使用最近N次修改过的密码
- * 
+ *
  * @author XrSigan
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Service
 public class PasswordHistoryServiceImpl implements PasswordHistoryService {
