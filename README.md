@@ -17,7 +17,8 @@ XrSigan 公共 Java 库：用户、权限、安全、系统、工作流与工具
 需要 JDK 17+、Maven 3.8+。
 
 ```bash
-mvn -DskipTests install
+mvn test
+mvn install
 ```
 
 产品仓 [XrSigan](https://github.com/mengfanpp/XrSigan) 依赖本库。请先安装本库，再构建 `XrSigan-server`。
