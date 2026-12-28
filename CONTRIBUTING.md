@@ -10,10 +10,11 @@
 ```bash
 git clone https://github.com/mengfanpp/XrSigan-core.git
 cd XrSigan-core
-mvn -DskipTests install
+mvn test
+mvn install
 ```
 
-产品仓 [XrSigan](https://github.com/mengfanpp/XrSigan) 依赖本库。修改核心模块后请先 `mvn install`，再构建 `XrSigan-server`。
+产品仓 [XrSigan](https://github.com/mengfanpp/XrSigan) 依赖本库。修改核心模块后请先跑测试并 `mvn install`，再构建 `XrSigan-server`。
 
 ## 提交
 
