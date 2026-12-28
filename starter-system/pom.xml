@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.appsbj</groupId>
+        <artifactId>starter-lib</artifactId>
+        <version>2.0.0</version>
+    </parent>
+
+    <artifactId>starter-system</artifactId>
+    <version>${starter.system.version}</version>
+    <packaging>jar</packaging>
+
+    <name>Starter System</name>
+    <description>系统管理模块：操作日志、系统配置、标签、条款与规则、行政区划等</description>
+
+    <dependencies>
+        <!-- 内部模块 -->
+        <dependency>
+            <groupId>com.appsbj</groupId>
+            <artifactId>starter-base</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.appsbj</groupId>
+            <artifactId>starter-user-api</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Starters -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Apache POI for Excel export -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+        </dependency>
+
+        <!-- Apache Commons IO -->
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.14.0</version>
+        </dependency>
+
+        <!-- Redis 缓存（可选，运行时由 redis.enabled 控制） -->
+        <dependency>
+            <groupId>com.appsbj</groupId>
+            <artifactId>starter-util-redis</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+</project>

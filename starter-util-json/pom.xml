@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.appsbj</groupId>
+        <artifactId>starter-lib</artifactId>
+        <version>2.0.0</version>
+    </parent>
+
+    <artifactId>starter-util-json</artifactId>
+    <version>${starter.util.json.version}</version>
+    <packaging>jar</packaging>
+
+    <name>Starter Util JSON</name>
+    <description>JSON 工具模块，提供 JSON 处理功能</description>
+
+    <dependencies>
+        <!-- 内部模块 -->
+        <dependency>
+            <groupId>com.appsbj</groupId>
+            <artifactId>starter-util-core</artifactId>
+        </dependency>
+
+        <!-- Jackson 3 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jackson</artifactId>
+        </dependency>
+
+        <!-- SLF4J API (用于 JsonUtil 的日志) -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.appsbj</groupId>
+        <artifactId>starter-lib</artifactId>
+        <version>2.0.0</version>
+    </parent>
+
+    <artifactId>starter-util-http</artifactId>
+    <version>${starter.util.http.version}</version>
+    <packaging>jar</packaging>
+
+    <name>Starter Util HTTP</name>
+    <description>HTTP 工具模块，提供 HTTP 请求和 User-Agent 相关的工具类</description>
+
+    <dependencies>
+        <!-- Servlet API (用于 HttpUtil) -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Spring Utils (用于 StringUtils) -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-core</artifactId>
+        </dependency>
+
+        <!-- SLF4J API (用于 UserAgentUtil 的日志) -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+    </dependencies>
+</project>
