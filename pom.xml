@@ -6,7 +6,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.appsbj</groupId>
-    <artifactId>starter-lib</artifactId>
+    <artifactId>sigan-lib</artifactId>
     <version>2.0.0</version>
     <packaging>pom</packaging>
 
@@ -14,21 +14,21 @@
     <description>XrSigan 公共库，包含用户、安全、系统、工作流等模块</description>
 
     <modules>
-        <module>starter-base</module>
-        <module>starter-security-api</module>
-        <module>starter-security</module>
-        <module>starter-user-api</module>
-        <module>starter-user</module>
-        <module>starter-workflow</module>
-        <module>starter-system</module>
-        <module>starter-util-core</module>
-        <module>starter-util-http</module>
-        <module>starter-util-xml</module>
-        <module>starter-util-json</module>
-        <module>starter-util-redis</module>
-        <module>starter-util-mail</module>
-        <module>starter-util-encrypt</module>
-        <module>starter-web</module>
+        <module>sigan-base</module>
+        <module>sigan-security-api</module>
+        <module>sigan-security</module>
+        <module>sigan-user-api</module>
+        <module>sigan-user</module>
+        <module>sigan-workflow</module>
+        <module>sigan-system</module>
+        <module>sigan-util-core</module>
+        <module>sigan-util-http</module>
+        <module>sigan-util-xml</module>
+        <module>sigan-util-json</module>
+        <module>sigan-util-redis</module>
+        <module>sigan-util-mail</module>
+        <module>sigan-util-encrypt</module>
+        <module>sigan-web</module>
     </modules>
 
     <properties>
@@ -38,21 +38,21 @@
 
         <!-- 各子模块独立版本，升级时只改对应模块版本即可 -->
         <!-- Boot 4.2.1 代际：全模块统一 2.0.0（1.x=Boot3 / 2.x=Boot4） -->
-        <starter.base.version>2.0.0</starter.base.version>
-        <starter.security.api.version>2.0.0</starter.security.api.version>
-        <starter.security.version>2.0.0</starter.security.version>
-        <starter.user.api.version>2.0.0</starter.user.api.version>
-        <starter.user.version>2.0.0</starter.user.version>
-        <starter.workflow.version>2.0.0</starter.workflow.version>
-        <starter.system.version>2.0.0</starter.system.version>
-        <starter.util.core.version>2.0.0</starter.util.core.version>
-        <starter.util.http.version>2.0.0</starter.util.http.version>
-        <starter.util.xml.version>2.0.0</starter.util.xml.version>
-        <starter.util.json.version>2.0.0</starter.util.json.version>
-        <starter.util.redis.version>2.0.0</starter.util.redis.version>
-        <starter.util.mail.version>2.0.0</starter.util.mail.version>
-        <starter.util.encrypt.version>2.0.0</starter.util.encrypt.version>
-        <starter.web.version>2.0.0</starter.web.version>
+        <sigan.base.version>2.0.0</sigan.base.version>
+        <sigan.security.api.version>2.0.0</sigan.security.api.version>
+        <sigan.security.version>2.0.0</sigan.security.version>
+        <sigan.user.api.version>2.0.0</sigan.user.api.version>
+        <sigan.user.version>2.0.0</sigan.user.version>
+        <sigan.workflow.version>2.0.0</sigan.workflow.version>
+        <sigan.system.version>2.0.0</sigan.system.version>
+        <sigan.util.core.version>2.0.0</sigan.util.core.version>
+        <sigan.util.http.version>2.0.0</sigan.util.http.version>
+        <sigan.util.xml.version>2.0.0</sigan.util.xml.version>
+        <sigan.util.json.version>2.0.0</sigan.util.json.version>
+        <sigan.util.redis.version>2.0.0</sigan.util.redis.version>
+        <sigan.util.mail.version>2.0.0</sigan.util.mail.version>
+        <sigan.util.encrypt.version>2.0.0</sigan.util.encrypt.version>
+        <sigan.web.version>2.0.0</sigan.web.version>
 
 
         <spring.boot.version>4.2.1</spring.boot.version>
@@ -79,78 +79,78 @@
             <!-- 内部模块版本（各模块可独立升级） -->
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-base</artifactId>
-                <version>${starter.base.version}</version>
+                <artifactId>sigan-base</artifactId>
+                <version>${sigan.base.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-security-api</artifactId>
-                <version>${starter.security.api.version}</version>
+                <artifactId>sigan-security-api</artifactId>
+                <version>${sigan.security.api.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-security</artifactId>
-                <version>${starter.security.version}</version>
+                <artifactId>sigan-security</artifactId>
+                <version>${sigan.security.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-user-api</artifactId>
-                <version>${starter.user.api.version}</version>
+                <artifactId>sigan-user-api</artifactId>
+                <version>${sigan.user.api.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-user</artifactId>
-                <version>${starter.user.version}</version>
+                <artifactId>sigan-user</artifactId>
+                <version>${sigan.user.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-workflow</artifactId>
-                <version>${starter.workflow.version}</version>
+                <artifactId>sigan-workflow</artifactId>
+                <version>${sigan.workflow.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-system</artifactId>
-                <version>${starter.system.version}</version>
+                <artifactId>sigan-system</artifactId>
+                <version>${sigan.system.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-util-core</artifactId>
-                <version>${starter.util.core.version}</version>
+                <artifactId>sigan-util-core</artifactId>
+                <version>${sigan.util.core.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-util-http</artifactId>
-                <version>${starter.util.http.version}</version>
+                <artifactId>sigan-util-http</artifactId>
+                <version>${sigan.util.http.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-util-xml</artifactId>
-                <version>${starter.util.xml.version}</version>
+                <artifactId>sigan-util-xml</artifactId>
+                <version>${sigan.util.xml.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-util-json</artifactId>
-                <version>${starter.util.json.version}</version>
+                <artifactId>sigan-util-json</artifactId>
+                <version>${sigan.util.json.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-util-redis</artifactId>
-                <version>${starter.util.redis.version}</version>
+                <artifactId>sigan-util-redis</artifactId>
+                <version>${sigan.util.redis.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-util-mail</artifactId>
-                <version>${starter.util.mail.version}</version>
+                <artifactId>sigan-util-mail</artifactId>
+                <version>${sigan.util.mail.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-util-encrypt</artifactId>
-                <version>${starter.util.encrypt.version}</version>
+                <artifactId>sigan-util-encrypt</artifactId>
+                <version>${sigan.util.encrypt.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.appsbj</groupId>
-                <artifactId>starter-web</artifactId>
-                <version>${starter.web.version}</version>
+                <artifactId>sigan-web</artifactId>
+                <version>${sigan.web.version}</version>
             </dependency>
 
             <!-- 外部依赖版本管理 -->

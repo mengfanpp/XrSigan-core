@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.appsbj</groupId>
+        <artifactId>sigan-lib</artifactId>
+        <version>2.0.0</version>
+    </parent>
+
+    <artifactId>sigan-util-mail</artifactId>
+    <version>${sigan.util.mail.version}</version>
+    <packaging>jar</packaging>
+
+    <name>Sigan Util Mail</name>
+    <description>邮件工具模块，提供邮件发送功能</description>
+
+    <dependencies>
+        <!-- 内部模块 -->
+        <dependency>
+            <groupId>com.appsbj</groupId>
+            <artifactId>sigan-util-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.appsbj</groupId>
+            <artifactId>sigan-util-encrypt</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Mail -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+    </dependencies>
+</project>

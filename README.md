@@ -25,18 +25,18 @@ mvn -DskipTests install
 ## 模块
 
 ```
-starter-base
-starter-security-api
-starter-security
-starter-user-api
-starter-user
-starter-workflow
-starter-system
-starter-web
-starter-util-*
+sigan-base
+sigan-security-api
+sigan-security
+sigan-user-api
+sigan-user
+sigan-workflow
+sigan-system
+sigan-web
+sigan-util-*
 ```
 
-社区版 `starter-security` 通过 `RequestGate` 做请求门禁，默认放行。
+社区版 `sigan-security` 通过 `RequestGate` 做请求门禁，默认放行。
 
 ## 许可证
 

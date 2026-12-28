@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.appsbj</groupId>
+        <artifactId>sigan-lib</artifactId>
+        <version>2.0.0</version>
+    </parent>
+
+    <artifactId>sigan-workflow</artifactId>
+    <version>${sigan.workflow.version}</version>
+    <packaging>jar</packaging>
+
+    <name>Sigan Workflow</name>
+    <description>工作流模块，提供 Flowable 工作流引擎集成和审批流程管理</description>
+
+    <dependencies>
+        <!-- 内部模块 -->
+        <dependency>
+            <groupId>com.appsbj</groupId>
+            <artifactId>sigan-base</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.appsbj</groupId>
+            <artifactId>sigan-user-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.appsbj</groupId>
+            <artifactId>sigan-user</artifactId>
+        </dependency>
+
+        <!-- Flowable -->
+        <dependency>
+            <groupId>org.flowable</groupId>
+            <artifactId>flowable-spring-boot-starter-process</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flowable</groupId>
+            <artifactId>flowable-spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Starters -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+    </dependencies>
+</project>
