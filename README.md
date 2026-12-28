@@ -10,7 +10,9 @@ XrSigan 公共 Java 库：用户、权限、安全、系统、工作流与工具
 |--------|-------------|
 | **2.x** | **4.x（当前 4.2.1）** |
 
-当前版本 **2.0.0**。
+当前版本 **2.0.0**，已发布到 Maven Central：`com.appsbj:sigan-* :2.0.0`。
+
+制品目录：<https://repo1.maven.org/maven2/com/appsbj/>
 
 ## 构建
 
@@ -21,7 +23,7 @@ mvn test
 mvn install
 ```
 
-产品仓 [XrSigan](https://github.com/mengfanpp/XrSigan) 依赖本库。请先安装本库，再构建 `XrSigan-server`。
+产品仓 [XrSigan](https://github.com/mengfanpp/XrSigan) 依赖本库。使用已发布的 `2.0.0` 时不必先安装；修改本库后再构建 server 时，先执行 `mvn test install`。
 
 ## 模块
 
