@@ -3,6 +3,7 @@ package com.appsbj.starter.web.advice;
 import com.appsbj.starter.base.exception.EntityNotFoundException;
 import com.appsbj.starter.base.exception.ValidationException;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -14,6 +15,7 @@ import org.springframework.security.web.csrf.MissingCsrfTokenException;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -30,17 +32,6 @@ public class GlobalExceptionHandler {
     private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
     
     /**
-     * 判断是否为移动端请求
-     */
-    private boolean isMobileRequest(HttpServletRequest request) {
-        if (request == null) {
-            return false;
-        }
-        String requestURI = request.getRequestURI();
-        return false;
-    }
-    
-    /**
      * 判断是否为AJAX请求
      */
     private boolean isAjaxRequest(HttpServletRequest request) {
@@ -52,6 +43,13 @@ public class GlobalExceptionHandler {
         return "XMLHttpRequest".equals(requestedWith) 
             || (contentType != null && contentType.contains("application/json"));
     }
+
+    private boolean isApiRequest(HttpServletRequest request) {
+        if (request == null || request.getRequestURI() == null) {
+            return false;
+        }
+        return request.getRequestURI().startsWith("/api/");
+    }
     
     /**
      * 处理实体不存在异常
@@ -59,6 +57,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(EntityNotFoundException.class)
     public Object handleEntityNotFound(EntityNotFoundException e, 
                                       HttpServletRequest request,
+                                      HttpServletResponse response,
                                       Model model) {
         logger.warn("实体不存在: {}", e.getMessage());
         
@@ -77,8 +76,7 @@ public class GlobalExceptionHandler {
         }
         
         // 普通请求返回404错误页面
-        boolean isMobile = isMobileRequest(request);
-        String homeUrl = isMobile ? "/mobile" : "/";
+        String homeUrl = "/";
         
         model.addAttribute("pageTitle", "页面未找到");
         model.addAttribute("pageDescription", "您访问的资源不存在");
@@ -86,12 +84,62 @@ public class GlobalExceptionHandler {
         model.addAttribute("errorMessage", "页面未找到");
         model.addAttribute("errorDescription", errorMessage);
         model.addAttribute("homeUrl", homeUrl);
-        model.addAttribute("isMobile", isMobile);
         
-        // 设置HTTP状态码
+        response.setStatus(HttpStatus.NOT_FOUND.value());
         request.setAttribute("jakarta.servlet.error.status_code", HttpStatus.NOT_FOUND.value());
         
         return "portal/error/404";
+    }
+
+    /**
+     * 处理带 HTTP 状态的业务异常，例如门户页面不存在。
+     */
+    @ExceptionHandler(ResponseStatusException.class)
+    public Object handleResponseStatus(ResponseStatusException e,
+                                       HttpServletRequest request,
+                                       HttpServletResponse response,
+                                       Model model) {
+        HttpStatus status = HttpStatus.resolve(e.getStatusCode().value());
+        if (status == null) {
+            status = HttpStatus.INTERNAL_SERVER_ERROR;
+        }
+        String errorMessage = e.getReason() != null && !e.getReason().isBlank()
+            ? e.getReason()
+            : status.getReasonPhrase();
+
+        if (isAjaxRequest(request) || isApiRequest(request)) {
+            return ResponseEntity.status(status).body(new ErrorResponse(
+                status.value(),
+                status.name(),
+                errorMessage
+            ));
+        }
+
+        response.setStatus(status.value());
+        request.setAttribute("jakarta.servlet.error.status_code", status.value());
+        model.addAttribute("homeUrl", "/");
+        if (status == HttpStatus.NOT_FOUND) {
+            model.addAttribute("pageTitle", "页面未找到");
+            model.addAttribute("pageDescription", "您访问的资源不存在");
+            model.addAttribute("errorCode", 404);
+            model.addAttribute("errorMessage", "页面未找到");
+            model.addAttribute("errorDescription", errorMessage);
+            return "portal/error/404";
+        }
+        if (status == HttpStatus.FORBIDDEN || status == HttpStatus.UNAUTHORIZED) {
+            model.addAttribute("pageTitle", "访问被拒绝");
+            model.addAttribute("pageDescription", "您没有权限访问该页面");
+            model.addAttribute("errorCode", status.value());
+            model.addAttribute("errorMessage", "访问被拒绝");
+            model.addAttribute("errorDescription", errorMessage);
+            return "portal/error/403";
+        }
+        model.addAttribute("pageTitle", "服务器错误");
+        model.addAttribute("pageDescription", "服务器遇到了一个错误");
+        model.addAttribute("errorCode", status.value());
+        model.addAttribute("errorMessage", "服务器错误");
+        model.addAttribute("errorDescription", errorMessage);
+        return "portal/error/500";
     }
     
     /**
@@ -126,7 +174,6 @@ public class GlobalExceptionHandler {
             return "redirect:" + referer;
         }
         
-        boolean isMobile = isMobileRequest(request);
         return "redirect:/";
     }
     
@@ -136,6 +183,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     public Object handleAccessDenied(AccessDeniedException e,
                                     HttpServletRequest request,
+                                    HttpServletResponse response,
                                     Model model) {
         logger.warn("访问被拒绝: {}", e.getMessage());
         
@@ -152,8 +200,7 @@ public class GlobalExceptionHandler {
         }
         
         // 普通请求返回403错误页面
-        boolean isMobile = isMobileRequest(request);
-        String homeUrl = isMobile ? "/mobile" : "/";
+        String homeUrl = "/";
         
         model.addAttribute("pageTitle", "访问被拒绝");
         model.addAttribute("pageDescription", "您没有权限访问该页面");
@@ -161,9 +208,8 @@ public class GlobalExceptionHandler {
         model.addAttribute("errorMessage", "访问被拒绝");
         model.addAttribute("errorDescription", "抱歉，您没有权限访问此页面。请联系系统管理员获取相应权限。");
         model.addAttribute("homeUrl", homeUrl);
-        model.addAttribute("isMobile", isMobile);
         
-        // 设置HTTP状态码
+        response.setStatus(HttpStatus.FORBIDDEN.value());
         request.setAttribute("jakarta.servlet.error.status_code", HttpStatus.FORBIDDEN.value());
         
         return "portal/error/403";
@@ -175,6 +221,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({CsrfException.class, InvalidCsrfTokenException.class, MissingCsrfTokenException.class})
     public Object handleCsrfException(CsrfException e,
                                      HttpServletRequest request,
+                                     HttpServletResponse response,
                                      Model model) {
         logger.warn("CSRF验证失败: {} - {}", request.getRequestURI(), e.getMessage());
         
@@ -191,8 +238,7 @@ public class GlobalExceptionHandler {
         }
         
         // 普通请求返回403错误页面
-        boolean isMobile = isMobileRequest(request);
-        String homeUrl = isMobile ? "/mobile" : "/";
+        String homeUrl = "/";
         
         model.addAttribute("pageTitle", "安全验证失败");
         model.addAttribute("pageDescription", "CSRF验证失败");
@@ -200,9 +246,8 @@ public class GlobalExceptionHandler {
         model.addAttribute("errorMessage", "安全验证失败");
         model.addAttribute("errorDescription", "抱歉，安全验证失败。请刷新页面后重试。");
         model.addAttribute("homeUrl", homeUrl);
-        model.addAttribute("isMobile", isMobile);
         
-        // 设置HTTP状态码
+        response.setStatus(HttpStatus.FORBIDDEN.value());
         request.setAttribute("jakarta.servlet.error.status_code", HttpStatus.FORBIDDEN.value());
         
         return "portal/error/403";
@@ -238,7 +283,6 @@ public class GlobalExceptionHandler {
             return "redirect:" + referer;
         }
         
-        boolean isMobile = isMobileRequest(request);
         return "redirect:/";
     }
     
@@ -248,17 +292,31 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(NoResourceFoundException.class)
     public Object handleNoResourceFound(NoResourceFoundException e,
-                                       HttpServletRequest request) {
+                                       HttpServletRequest request,
+                                       HttpServletResponse response,
+                                       Model model) {
         String requestURI = request != null ? request.getRequestURI() : "unknown";
-        // 只对favicon.ico等静态资源静默处理
-        if (requestURI != null && (requestURI.equals("/favicon.ico") || 
+        if (requestURI != null && (requestURI.equals("/favicon.ico") ||
                                    requestURI.startsWith("/favicon"))) {
-            // 静默处理，不记录日志
-            return null; // 返回null，Spring会处理为404响应
+            response.setStatus(HttpStatus.NOT_FOUND.value());
+            return null;
         }
-        // 其他静态资源未找到，记录警告但不显示错误页面
         logger.debug("静态资源未找到: {}", requestURI);
-        return null;
+        if (isAjaxRequest(request) || isApiRequest(request)) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(
+                HttpStatus.NOT_FOUND.value(),
+                "NotFound",
+                "资源不存在"
+            ));
+        }
+        response.setStatus(HttpStatus.NOT_FOUND.value());
+        model.addAttribute("pageTitle", "页面未找到");
+        model.addAttribute("pageDescription", "您访问的资源不存在");
+        model.addAttribute("errorCode", 404);
+        model.addAttribute("errorMessage", "页面未找到");
+        model.addAttribute("errorDescription", "您访问的页面不存在。");
+        model.addAttribute("homeUrl", "/");
+        return "portal/error/404";
     }
     
     /**
@@ -267,11 +325,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public Object handleException(Exception e,
                                  HttpServletRequest request,
+                                 HttpServletResponse response,
                                  Model model) {
-        // 如果是静态资源未找到异常，已经在上面处理了，这里不应该再出现
-        // 但为了安全，再次检查
-        if (e instanceof NoResourceFoundException) {
-            return handleNoResourceFound((NoResourceFoundException) e, request);
+        if (e instanceof NoResourceFoundException noResourceFoundException) {
+            return handleNoResourceFound(noResourceFoundException, request, response, model);
+        }
+        if (e instanceof ResponseStatusException responseStatusException) {
+            return handleResponseStatus(responseStatusException, request, response, model);
         }
         
         logger.error("未处理的异常: " + (request != null ? request.getRequestURI() : "unknown"), e);
@@ -289,8 +349,7 @@ public class GlobalExceptionHandler {
         }
         
         // 普通请求返回500错误页面
-        boolean isMobile = isMobileRequest(request);
-        String homeUrl = isMobile ? "/mobile" : "/";
+        String homeUrl = "/";
         
         model.addAttribute("pageTitle", "服务器错误");
         model.addAttribute("pageDescription", "服务器遇到了一个错误");
@@ -298,9 +357,8 @@ public class GlobalExceptionHandler {
         model.addAttribute("errorMessage", "服务器错误");
         model.addAttribute("errorDescription", "抱歉，服务器遇到了一个错误。请稍后重试或联系系统管理员。");
         model.addAttribute("homeUrl", homeUrl);
-        model.addAttribute("isMobile", isMobile);
         
-        // 设置HTTP状态码
+        response.setStatus(HttpStatus.INTERNAL_SERVER_ERROR.value());
         request.setAttribute("jakarta.servlet.error.status_code", HttpStatus.INTERNAL_SERVER_ERROR.value());
         
         return "portal/error/500";
