@@ -148,7 +148,7 @@ public class SingleSessionService {
     }
 
     private boolean useRedis() {
-        return RedisUtil.isEnabled();
+        return RedisUtil.isPoolReady();
     }
 
     /** 清除 1.0.5 及更早版本的全局单槽 Redis 键，避免与分渠道键冲突。 */

@@ -153,7 +153,7 @@ public class AuthTokenService {
         if (until != null && until > System.currentTimeMillis()) {
             return true;
         }
-        if (RedisUtil.isEnabled()) {
+        if (RedisUtil.isPoolReady()) {
             try {
                 return RedisUtil.hasKey(BLACKLIST_PREFIX + key);
             } catch (Exception ignored) {
@@ -170,7 +170,7 @@ public class AuthTokenService {
         String key = blacklistKey(refreshToken);
         int ttlSec = remainingTtlSeconds(refreshToken);
         memoryBlacklist.put(key, System.currentTimeMillis() + ttlSec * 1000L);
-        if (RedisUtil.isEnabled()) {
+        if (RedisUtil.isPoolReady()) {
             try {
                 RedisUtil.setValue(BLACKLIST_PREFIX + key, "1", ttlSec);
             } catch (Exception ignored) {

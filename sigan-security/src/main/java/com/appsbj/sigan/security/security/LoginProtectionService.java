@@ -156,10 +156,7 @@ public class LoginProtectionService {
         if (useRedis(settings)) {
             try {
                 String redisKey = REDIS_PREFIX + key;
-                Long count = RedisUtil.increase(redisKey);
-                if (count != null && count == 1L) {
-                    RedisUtil.setExpire(redisKey, windowSeconds);
-                }
+                Long count = RedisUtil.increase(redisKey, windowSeconds);
                 return count != null && count <= limit;
             } catch (Exception e) {
                 logger.warn("Redis 登录限流计数失败，key={}", key, e);
@@ -234,7 +231,7 @@ public class LoginProtectionService {
 
     private static boolean useRedis(LoginProtectionSettings settings) {
         try {
-            return RedisUtil.isEnabled();
+            return RedisUtil.isPoolReady();
         } catch (NoClassDefFoundError | Exception e) {
             return false;
         }

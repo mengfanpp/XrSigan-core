@@ -83,7 +83,7 @@ public class SystemConfigServiceImpl extends BaseServiceImpl<SystemConfig, UUID,
         if (!StringUtils.hasText(key)) {
             return;
         }
-        if (RedisUtil.isEnabled()) {
+        if (RedisUtil.isPoolReady()) {
             try {
                 RedisUtil.deleteKey(redisCacheKey(key));
             } catch (Exception e) {
@@ -111,7 +111,7 @@ public class SystemConfigServiceImpl extends BaseServiceImpl<SystemConfig, UUID,
     }
 
     private Optional<ConfigSnapshot> resolveSnapshot(String key) {
-        if (RedisUtil.isEnabled()) {
+        if (RedisUtil.isPoolReady()) {
             try {
                 String redisRaw = RedisUtil.getString(redisCacheKey(key));
                 if (redisRaw != null) {
@@ -124,7 +124,7 @@ public class SystemConfigServiceImpl extends BaseServiceImpl<SystemConfig, UUID,
 
         Optional<ConfigSnapshot> snapshot = repository.findByConfigKey(key)
                 .map(ConfigSnapshot::from);
-        if (RedisUtil.isEnabled()) {
+        if (RedisUtil.isPoolReady()) {
             try {
                 RedisUtil.setValue(
                         redisCacheKey(key),
