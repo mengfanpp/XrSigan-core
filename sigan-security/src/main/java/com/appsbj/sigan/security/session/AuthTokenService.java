@@ -23,7 +23,7 @@ import java.util.concurrent.ConcurrentMap;
  * 支持 Refresh Token 吊销（登出 / 旋转后拉黑）。
  *
  * @author XrSigan
- * @version 2.0.0
+ * @version 2.1.0
  */
 @Service
 public class AuthTokenService {
