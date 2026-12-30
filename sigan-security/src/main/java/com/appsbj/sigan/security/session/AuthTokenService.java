@@ -2,6 +2,8 @@ package com.appsbj.sigan.security.session;
 
 import com.appsbj.sigan.security.jwt.JwtUtil;
 import com.appsbj.sigan.util.redis.RedisUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -25,6 +27,8 @@ import java.util.concurrent.ConcurrentMap;
  */
 @Service
 public class AuthTokenService {
+
+    private static final Logger logger = LoggerFactory.getLogger(AuthTokenService.class);
 
     private static final String BLACKLIST_PREFIX = "auth:refresh:bl:";
 
@@ -159,8 +163,9 @@ public class AuthTokenService {
         if (RedisUtil.isPoolReady()) {
             try {
                 return RedisUtil.hasKey(BLACKLIST_PREFIX + key);
-            } catch (Exception ignored) {
-                // fall through
+            } catch (Exception e) {
+                logger.warn("读取 Redis refresh token 黑名单失败，按已吊销处理", e);
+                return true;
             }
         }
         return false;

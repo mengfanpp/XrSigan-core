@@ -75,7 +75,7 @@
         <sigan.util.http.version>2.0.0</sigan.util.http.version>
         <sigan.util.xml.version>2.0.0</sigan.util.xml.version>
         <sigan.util.json.version>2.0.0</sigan.util.json.version>
-        <sigan.util.redis.version>2.0.0</sigan.util.redis.version>
+        <sigan.util.redis.version>2.1.0</sigan.util.redis.version>
         <sigan.util.mail.version>2.0.0</sigan.util.mail.version>
         <sigan.util.encrypt.version>2.0.0</sigan.util.encrypt.version>
         <sigan.web.version>2.0.0</sigan.web.version>

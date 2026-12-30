@@ -7,7 +7,7 @@ package com.appsbj.sigan.util.redis;
  * 请改用 Redis 字符串 / Hash / JSON 等安全存储方式。
  *
  * @author XrSigan
- * @version 2.0.0
+ * @version 2.1.0
  */
 public final class SerializeUtil {
 
