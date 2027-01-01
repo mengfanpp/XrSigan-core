@@ -31,6 +31,10 @@ public class AuthTokenService {
     private static final Logger logger = LoggerFactory.getLogger(AuthTokenService.class);
 
     private static final String BLACKLIST_PREFIX = "auth:refresh:bl:";
+    private static final String ACCESS_BLACKLIST_PREFIX = "auth:access:bl:";
+
+    @Value("${jwt.expiration:86400000}")
+    private Long accessExpirationMs;
 
     @Autowired
     private JwtUtil jwtUtil;
@@ -115,6 +119,16 @@ public class AuthTokenService {
      * 登出：清除 API 会话并吊销 refresh token。
      */
     public void revoke(String refreshToken) {
+        revoke(refreshToken, null);
+    }
+
+    /**
+     * 登出：清除 API 会话，并吊销 refresh token 与当前 access token。
+     */
+    public void revoke(String refreshToken, String accessToken) {
+        if (StringUtils.hasText(accessToken)) {
+            revokeAccessToken(accessToken);
+        }
         if (!StringUtils.hasText(refreshToken)) {
             return;
         }
@@ -135,6 +149,9 @@ public class AuthTokenService {
      * 校验 access token 会话是否仍有效
      */
     public boolean validateAccessTokenSession(String token) {
+        if (isAccessRevoked(token)) {
+            return false;
+        }
         if (!singleSessionService.isEnabled()) {
             return true;
         }
@@ -150,46 +167,65 @@ public class AuthTokenService {
         }
     }
 
+    public boolean isAccessRevoked(String accessToken) {
+        return isBlacklisted(accessToken, ACCESS_BLACKLIST_PREFIX);
+    }
+
+    public void revokeAccessToken(String accessToken) {
+        revokeToken(accessToken, ACCESS_BLACKLIST_PREFIX, accessExpirationMs);
+    }
+
     public boolean isRefreshRevoked(String refreshToken) {
         if (!StringUtils.hasText(refreshToken)) {
             return true;
         }
-        String key = blacklistKey(refreshToken);
+        return isBlacklisted(refreshToken, BLACKLIST_PREFIX);
+    }
+
+    private void revokeRefreshToken(String refreshToken) {
+        revokeToken(refreshToken, BLACKLIST_PREFIX, refreshExpirationMs);
+    }
+
+    private boolean isBlacklisted(String token, String prefix) {
+        if (!StringUtils.hasText(token)) {
+            return true;
+        }
+        String key = blacklistKey(token);
         purgeExpiredMemory();
-        Long until = memoryBlacklist.get(key);
+        Long until = memoryBlacklist.get(prefix + key);
         if (until != null && until > System.currentTimeMillis()) {
             return true;
         }
         if (RedisUtil.isPoolReady()) {
             try {
-                return RedisUtil.hasKey(BLACKLIST_PREFIX + key);
+                return RedisUtil.hasKey(prefix + key);
             } catch (Exception e) {
-                logger.warn("读取 Redis refresh token 黑名单失败，按已吊销处理", e);
+                logger.warn("读取 Redis token 黑名单失败，按已吊销处理", e);
                 return true;
             }
         }
         return false;
     }
 
-    private void revokeRefreshToken(String refreshToken) {
-        if (!StringUtils.hasText(refreshToken)) {
+    private void revokeToken(String token, String prefix, Long defaultExpirationMs) {
+        if (!StringUtils.hasText(token)) {
             return;
         }
-        String key = blacklistKey(refreshToken);
-        int ttlSec = remainingTtlSeconds(refreshToken);
-        memoryBlacklist.put(key, System.currentTimeMillis() + ttlSec * 1000L);
+        String key = blacklistKey(token);
+        int ttlSec = remainingTtlSeconds(token, defaultExpirationMs);
+        memoryBlacklist.put(prefix + key, System.currentTimeMillis() + ttlSec * 1000L);
         if (RedisUtil.isPoolReady()) {
             try {
-                RedisUtil.setValue(BLACKLIST_PREFIX + key, "1", ttlSec);
+                RedisUtil.setValue(prefix + key, "1", ttlSec);
             } catch (Exception ignored) {
                 // 内存黑名单仍有效（本节点）
             }
         }
     }
 
-    private int remainingTtlSeconds(String refreshToken) {
+    private int remainingTtlSeconds(String token, Long defaultExpirationMs) {
         try {
-            Date exp = jwtUtil.getExpirationDateFromToken(refreshToken);
+            Date exp = jwtUtil.getExpirationDateFromToken(token);
             long remainingMs = exp.getTime() - System.currentTimeMillis();
             if (remainingMs > 1000L) {
                 return (int) Math.min(Integer.MAX_VALUE, remainingMs / 1000L);
@@ -197,7 +233,8 @@ public class AuthTokenService {
         } catch (Exception ignored) {
             // use default
         }
-        return Math.max(60, (int) (refreshExpirationMs / 1000));
+        long fallback = defaultExpirationMs != null ? defaultExpirationMs : 60_000L;
+        return Math.max(60, (int) (fallback / 1000));
     }
 
     private void purgeExpiredMemory() {

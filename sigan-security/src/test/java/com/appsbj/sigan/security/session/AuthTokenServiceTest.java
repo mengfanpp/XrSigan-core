@@ -30,6 +30,7 @@ class AuthTokenServiceTest {
         ReflectionTestUtils.setField(service, "jwtUtil", jwtUtil);
         ReflectionTestUtils.setField(service, "singleSessionService", new SingleSessionService());
         ReflectionTestUtils.setField(service, "refreshExpirationMs", 120_000L);
+        ReflectionTestUtils.setField(service, "accessExpirationMs", 60_000L);
 
         redis = mockStatic(RedisUtil.class);
         redis.when(RedisUtil::isPoolReady).thenReturn(false);
@@ -73,6 +74,14 @@ class AuthTokenServiceTest {
         redis.when(RedisUtil::isPoolReady).thenReturn(true);
         redis.when(() -> RedisUtil.hasKey(anyString())).thenReturn(false);
         assertFalse(service.isRefreshRevoked(refreshToken));
+    }
+
+    @Test
+    void logoutRevokesAccessToken() {
+        String accessToken = jwtUtil.generateToken("admin");
+        service.revoke(null, accessToken);
+        assertTrue(service.isAccessRevoked(accessToken));
+        assertFalse(service.validateAccessTokenSession(accessToken));
     }
 
     @Test

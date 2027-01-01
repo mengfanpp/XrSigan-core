@@ -82,6 +82,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     filterChain.doFilter(request, response);
                     return;
                 }
+                if (authTokenService != null && authTokenService.isAccessRevoked(jwt)) {
+                    logger.info("JWT access token 已吊销");
+                    filterChain.doFilter(request, response);
+                    return;
+                }
                 if (authTokenService != null && !authTokenService.validateAccessTokenSession(jwt)) {
                     logger.info("JWT 会话已被其他设备挤下线");
                     request.setAttribute(SingleSessionService.KICKED_OUT_ATTRIBUTE, Boolean.TRUE);
