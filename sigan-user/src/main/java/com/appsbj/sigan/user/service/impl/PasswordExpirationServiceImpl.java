@@ -6,7 +6,9 @@ import com.appsbj.sigan.user.repository.UserRepository;
 import com.appsbj.sigan.user.service.PasswordExpirationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.appsbj.sigan.security.password.EnhancedPasswordEncoder;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,12 +29,16 @@ public class PasswordExpirationServiceImpl implements PasswordExpirationService,
     private static final Logger logger = LoggerFactory.getLogger(PasswordExpirationServiceImpl.class);
     
     private static final String CONFIG_KEY_EXPIRATION_DAYS = "password.expiration.days";
+    private static final String DEFAULT_DEMO_PASSWORD = "aaaaaa";
     
     @Autowired(required = false)
     private com.appsbj.sigan.system.service.SystemConfigService systemConfigService;
 
     @Autowired
     private UserRepository userRepository;
+
+    /** 不用注入 PasswordEncoder，避免和 SecurityConfig 形成循环依赖。 */
+    private PasswordEncoder passwordEncoder = new EnhancedPasswordEncoder();
 
     @Override
     @Transactional(readOnly = true)
@@ -55,6 +61,11 @@ public class PasswordExpirationServiceImpl implements PasswordExpirationService,
     public boolean isPasswordExpired(User user) {
         if (user == null || user.getPasswordChangedAt() == null) {
             // 如果没有密码修改时间，认为密码已过期（需要首次设置）
+            return true;
+        }
+
+        if (passwordEncoder != null && user.getPassword() != null
+                && passwordEncoder.matches(DEFAULT_DEMO_PASSWORD, user.getPassword())) {
             return true;
         }
         

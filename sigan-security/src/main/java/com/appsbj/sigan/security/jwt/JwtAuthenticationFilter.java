@@ -3,6 +3,7 @@ package com.appsbj.sigan.security.jwt;
 import com.appsbj.sigan.security.account.AccountStatusConstants;
 import com.appsbj.sigan.security.api.gate.RequestGate;
 import com.appsbj.sigan.security.api.user.UserDetailsProvider;
+import com.appsbj.sigan.security.session.AuthCookies;
 import com.appsbj.sigan.security.session.AuthTokenService;
 import com.appsbj.sigan.security.session.SingleSessionChannel;
 import com.appsbj.sigan.security.session.SingleSessionService;
@@ -141,7 +142,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (StringUtils.hasText(bearerToken) && bearerToken.startsWith(TOKEN_PREFIX)) {
             return bearerToken.substring(TOKEN_PREFIX.length());
         }
-        return null;
+        return AuthCookies.read(request, AuthCookies.ACCESS);
     }
     
     /**

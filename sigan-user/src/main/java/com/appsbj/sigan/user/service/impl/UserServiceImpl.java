@@ -102,12 +102,15 @@ public class UserServiceImpl extends BaseServiceImpl<User, UUID, UserRepository>
             }
         }
         
-        // 如果密码未加密（不是BCrypt格式），则加密密码
-        // EnhancedPasswordEncoder会自动识别SHA-256格式并正确处理
+        // 如果密码未加密（不是BCrypt格式），则加密密码。只接受明文。
         if (user.getPassword() != null && 
             !user.getPassword().startsWith("$2a$") && 
             !user.getPassword().startsWith("$2b$") && 
             !user.getPassword().startsWith("$2y$")) {
+
+            if (user.getPassword().matches("^[a-f0-9]{64}$")) {
+                throw new IllegalArgumentException("请提交明文密码");
+            }
             
             // 检查密码是否真的改变了
             String newPasswordHash = passwordEncoder.encode(user.getPassword());
@@ -366,24 +369,14 @@ public class UserServiceImpl extends BaseServiceImpl<User, UUID, UserRepository>
             return "新密码不能为空";
         }
         
-        // 1. 验证密码规则
-        // 注意：如果密码是SHA-256格式（64位十六进制），说明是前端加密后的密码
-        // 此时无法验证原始密码规则，需要在前端验证，后端只做基本检查
+        if (newPassword.matches("^[a-f0-9]{64}$")) {
+            return "请提交明文密码";
+        }
+
         if (passwordValidator != null) {
-            // 检查是否是SHA-256格式（64位十六进制字符串）
-            boolean isSha256Hash = newPassword != null && newPassword.matches("^[a-f0-9]{64}$");
-            
-            if (!isSha256Hash) {
-                // 如果不是SHA-256格式，说明是明文密码，可以验证规则
-                String validationError = passwordValidator.validate(newPassword);
-                if (validationError != null) {
-                    return validationError;
-                }
-            }
-            // 如果是SHA-256格式，说明前端已经加密，规则验证应该在前端完成
-            // 这里只做基本检查：SHA-256格式应该是64位
-            if (isSha256Hash && newPassword.length() != 64) {
-                return "密码格式错误";
+            String validationError = passwordValidator.validate(newPassword);
+            if (validationError != null) {
+                return validationError;
             }
         }
         
@@ -403,9 +396,6 @@ public class UserServiceImpl extends BaseServiceImpl<User, UUID, UserRepository>
                 passwordHistoryService.savePasswordHistory(user, user.getPassword());
             }
             
-            // 加密新密码
-            // 注意：newPassword 可能是前端 SHA-256 加密后的密码
-            // EnhancedPasswordEncoder 会自动处理 SHA-256 + BCrypt 的双重加密
             String encodedPassword = passwordEncoder.encode(newPassword);
             user.setPassword(encodedPassword);
             user.setPasswordChangedAt(java.time.LocalDateTime.now());
@@ -426,6 +416,9 @@ public class UserServiceImpl extends BaseServiceImpl<User, UUID, UserRepository>
     @Transactional(readOnly = true)
     public boolean checkPassword(User user, String rawPassword) {
         //logger.debug("验证用户密码，用户：{}", user.getUsername());
+        if (rawPassword != null && rawPassword.matches("^[a-f0-9]{64}$")) {
+            return false;
+        }
         return passwordEncoder.matches(rawPassword, user.getPassword());
     }
     

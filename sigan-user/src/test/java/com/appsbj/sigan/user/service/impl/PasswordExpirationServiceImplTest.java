@@ -75,4 +75,16 @@ class PasswordExpirationServiceImplTest {
         assertFalse(service.isPasswordExpired(user));
         assertNull(service.getPasswordExpirationRemainingDays(user));
     }
+
+    @Test
+    void defaultDemoPasswordIsTreatedAsExpired() {
+        org.springframework.security.crypto.password.PasswordEncoder encoder =
+                mock(org.springframework.security.crypto.password.PasswordEncoder.class);
+        ReflectionTestUtils.setField(service, "passwordEncoder", encoder);
+        User user = new User();
+        user.setPassword("encoded");
+        user.setPasswordChangedAt(LocalDateTime.now());
+        when(encoder.matches("aaaaaa", "encoded")).thenReturn(true);
+        assertTrue(service.isPasswordExpired(user));
+    }
 }

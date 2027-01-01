@@ -24,10 +24,10 @@ public class CorsConfig {
 
     /**
      * 逗号分隔的 Origin Pattern 白名单。
-     * 默认 "*" 便于本地开发；生产请配置具体域名，例如：
+     * 默认只放行本机开发源；生产请配置具体域名，例如：
      * app.cors.allowed-origin-patterns=https://admin.example.com,https://www.example.com
      */
-    @Value("${app.cors.allowed-origin-patterns:*}")
+    @Value("${app.cors.allowed-origin-patterns:http://localhost:*,http://127.0.0.1:*}")
     private String allowedOriginPatterns;
 
     @Value("${app.cors.allow-credentials:true}")
@@ -42,7 +42,7 @@ public class CorsConfig {
                 .filter(StringUtils::hasText)
                 .collect(Collectors.toList());
         if (patterns.isEmpty()) {
-            patterns = List.of("*");
+            patterns = List.of("http://localhost:*", "http://127.0.0.1:*");
         }
         configuration.setAllowedOriginPatterns(patterns);
 

@@ -100,8 +100,7 @@ public class LoginProtectionService {
             return false;
         }
 
-        LoginProtectionSettings.ChannelSettings channelSettings = getSettings().channel(channel);
-        FailureRecord record = userFailures.get(username);
+        FailureRecord record = readFailure(username);
         if (record == null) {
             return false;
         }
@@ -112,7 +111,7 @@ public class LoginProtectionService {
         }
 
         if (record.lockedUntil > 0 && now >= record.lockedUntil) {
-            userFailures.remove(username, record);
+            clearLoginFailure(username);
         }
         return false;
     }
@@ -127,21 +126,23 @@ public class LoginProtectionService {
         long lockDurationSeconds = Math.max(1, channelSettings.getLockDurationSeconds());
 
         long now = System.currentTimeMillis();
-        userFailures.compute(username, (key, existing) -> {
-            FailureRecord current = existing != null ? existing : new FailureRecord();
-            if (current.lockedUntil > 0 && now < current.lockedUntil) {
-                return current;
-            }
+        FailureRecord current = readFailure(username);
+        if (current == null) {
+            current = new FailureRecord();
+        }
+        if (current.lockedUntil > 0 && now < current.lockedUntil) {
+            writeFailure(username, current, lockDurationSeconds);
+            return;
+        }
 
-            current.failedAttempts++;
-            current.lockedUntil = 0;
-            if (current.failedAttempts >= maxFailedAttempts) {
-                current.lockedUntil = now + lockDurationSeconds * 1000L;
-                logger.warn("账户 {} 在 {} 渠道连续 {} 次登录失败，锁定 {} 秒",
-                        key, channel, maxFailedAttempts, lockDurationSeconds);
-            }
-            return current;
-        });
+        current.failedAttempts++;
+        current.lockedUntil = 0;
+        if (current.failedAttempts >= maxFailedAttempts) {
+            current.lockedUntil = now + lockDurationSeconds * 1000L;
+            logger.warn("账户 {} 在 {} 渠道连续 {} 次登录失败，锁定 {} 秒",
+                    username, channel, maxFailedAttempts, lockDurationSeconds);
+        }
+        writeFailure(username, current, lockDurationSeconds);
     }
 
     public void clearLoginFailure(String username) {
@@ -149,6 +150,80 @@ public class LoginProtectionService {
             return;
         }
         userFailures.remove(username);
+        if (redisReady()) {
+            try {
+                RedisUtil.deleteKey(failureKey(username));
+            } catch (Exception e) {
+                logger.warn("清除 Redis 登录锁定失败，user={}", username, e);
+            }
+        }
+    }
+
+    private FailureRecord readFailure(String username) {
+        if (redisReady()) {
+            try {
+                String raw = RedisUtil.getString(failureKey(username));
+                FailureRecord parsed = parseFailure(raw);
+                if (parsed != null) {
+                    return parsed;
+                }
+            } catch (Exception e) {
+                logger.warn("读取 Redis 登录锁定失败，user={}", username, e);
+                if (!getSettings().isFailOpen()) {
+                    FailureRecord locked = new FailureRecord();
+                    locked.lockedUntil = System.currentTimeMillis() + 60_000L;
+                    return locked;
+                }
+            }
+        }
+        return userFailures.get(username);
+    }
+
+    private void writeFailure(String username, FailureRecord record, long lockDurationSeconds) {
+        userFailures.put(username, record);
+        if (!redisReady()) {
+            return;
+        }
+        try {
+            int ttl = (int) Math.max(lockDurationSeconds, 60L);
+            if (record.lockedUntil > 0) {
+                long remain = Math.max(1L, (record.lockedUntil - System.currentTimeMillis() + 999L) / 1000L);
+                ttl = (int) Math.max(ttl, remain);
+            }
+            RedisUtil.setValue(failureKey(username), record.failedAttempts + ":" + record.lockedUntil, ttl);
+        } catch (Exception e) {
+            logger.warn("写入 Redis 登录锁定失败，user={}", username, e);
+        }
+    }
+
+    private static FailureRecord parseFailure(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        String[] parts = raw.split(":", 2);
+        if (parts.length != 2) {
+            return null;
+        }
+        try {
+            FailureRecord record = new FailureRecord();
+            record.failedAttempts = Integer.parseInt(parts[0]);
+            record.lockedUntil = Long.parseLong(parts[1]);
+            return record;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private static String failureKey(String username) {
+        return REDIS_PREFIX + "fail:" + username.trim().toLowerCase();
+    }
+
+    private static boolean redisReady() {
+        try {
+            return RedisUtil.isPoolReady();
+        } catch (NoClassDefFoundError | Exception e) {
+            return false;
+        }
     }
 
     private boolean allowRate(String key, int limit, int windowSeconds, LoginProtectionSettings settings) {
