@@ -41,4 +41,23 @@ class GlobalExceptionHandlerTest {
         assertEquals("portal/error/404", view);
         assertEquals(404, response.getStatus());
     }
+
+    @Test
+    void apiValidationAlwaysReturnsJson() {
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/admin/users");
+        Object validation = handler.handleValidation(
+                new ValidationException("bad"), request, new RedirectAttributesModelMap());
+        ResponseEntity<?> validationResponse = assertInstanceOf(ResponseEntity.class, validation);
+        assertEquals(HttpStatus.BAD_REQUEST, validationResponse.getStatusCode());
+    }
+
+    @Test
+    void validationRedirectIgnoresForeignReferer() {
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/console/users");
+        request.setServerName("localhost");
+        request.addHeader("Referer", "https://evil.example/phish");
+        Object view = handler.handleValidation(
+                new ValidationException("bad"), request, new RedirectAttributesModelMap());
+        assertEquals("redirect:/", view);
+    }
 }

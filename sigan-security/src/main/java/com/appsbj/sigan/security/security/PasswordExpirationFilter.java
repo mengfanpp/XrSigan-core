@@ -65,6 +65,8 @@ public class PasswordExpirationFilter extends OncePerRequestFilter {
             }
         } catch (Exception e) {
             logger.error("检查密码过期状态失败", e);
+            rejectCheckFailed(request, response);
+            return;
         }
 
         filterChain.doFilter(request, response);
@@ -83,6 +85,16 @@ public class PasswordExpirationFilter extends OncePerRequestFilter {
             return;
         }
         response.sendRedirect(request.getContextPath() + adminBasePath + "/profile?expired=true");
+    }
+
+    private void rejectCheckFailed(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        if (isApiRequest(request)) {
+            response.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+            response.setContentType("application/json;charset=UTF-8");
+            response.getWriter().write("{\"success\":false,\"message\":\"暂时无法确认密码状态，请稍后重试\"}");
+            return;
+        }
+        response.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE, "暂时无法确认密码状态，请稍后重试");
     }
 
     private boolean isAllowedRequest(HttpServletRequest request) {

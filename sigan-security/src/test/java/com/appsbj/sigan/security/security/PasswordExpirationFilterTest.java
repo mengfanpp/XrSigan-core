@@ -83,4 +83,18 @@ class PasswordExpirationFilterTest {
         filter.doFilter(login, new MockHttpServletResponse(), (req, res) -> loginContinued.set(true));
         assertTrue(loginContinued.get());
     }
+
+    @Test
+    void checkerFailureDoesNotContinue() throws Exception {
+        when(checker.isPasswordExpired("admin")).thenThrow(new IllegalStateException("db down"));
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/admin/users");
+        request.setServletPath("/api/v1/admin/users");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        AtomicBoolean continued = new AtomicBoolean(false);
+
+        filter.doFilter(request, response, (req, res) -> continued.set(true));
+
+        assertEquals(503, response.getStatus());
+        assertEquals(false, continued.get());
+    }
 }

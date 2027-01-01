@@ -1,7 +1,10 @@
 package com.appsbj.sigan.workflow.service.impl;
 
+import com.appsbj.sigan.base.exception.ValidationException;
 import com.appsbj.sigan.user.api.UserService;
 import com.appsbj.sigan.user.entity.Role;
+import com.appsbj.sigan.user.entity.User;
+import com.appsbj.sigan.user.repository.UserRepository;
 import com.appsbj.sigan.user.service.RoleService;
 import com.appsbj.sigan.workflow.entity.ApprovalNode;
 import com.appsbj.sigan.workflow.entity.ApprovalProcess;
@@ -18,8 +21,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -50,6 +55,9 @@ public class WorkflowServiceImpl implements WorkflowService {
     
     @Autowired(required = false)
     private UserService userService;
+
+    @Autowired(required = false)
+    private UserRepository userRepository;
 
     @Override
     public String startProcess(String processKey, String businessId, Map<String, Object> variables) {
@@ -214,12 +222,13 @@ public class WorkflowServiceImpl implements WorkflowService {
             }
         }
         
-        List<Task> tasks = taskService.createTaskQuery().processInstanceId(processInstanceId).active().list();
+        List<Task> tasks = tasksForActor(processInstanceId, userId);
+        if (tasks.isEmpty()) {
+            throw new ValidationException("当前用户不是该任务的办理人");
+        }
         for (Task t : tasks) {
-            if (userId != null) {
-                try { 
-                    taskService.claim(t.getId(), userId); 
-                } catch (Exception ignore) {}
+            if (userId != null && (t.getAssignee() == null || t.getAssignee().isBlank())) {
+                taskService.claim(t.getId(), userId);
             }
             
             Map<String, Object> vars = new HashMap<>();
@@ -314,6 +323,54 @@ public class WorkflowServiceImpl implements WorkflowService {
         }
     }
     
+    private List<Task> tasksForActor(String processInstanceId, String username) {
+        if (username == null || username.isBlank()) {
+            return List.of();
+        }
+        List<Task> assigned = taskService.createTaskQuery()
+                .processInstanceId(processInstanceId)
+                .taskCandidateOrAssigned(username)
+                .active()
+                .list();
+        Set<String> groups = roleCodes(username);
+        if (groups.isEmpty()) {
+            return assigned;
+        }
+        List<Task> grouped = taskService.createTaskQuery()
+                .processInstanceId(processInstanceId)
+                .taskCandidateGroupIn(new ArrayList<>(groups))
+                .active()
+                .list();
+        Map<String, Task> unique = new HashMap<>();
+        for (Task task : assigned) {
+            unique.put(task.getId(), task);
+        }
+        for (Task task : grouped) {
+            unique.put(task.getId(), task);
+        }
+        return new ArrayList<>(unique.values());
+    }
+
+    private Set<String> roleCodes(String username) {
+        Set<String> codes = new HashSet<>();
+        if (userRepository == null) {
+            return codes;
+        }
+        User user = userRepository.findByUsernameWithRolesAndPermissions(username).orElse(null);
+        if (user == null || user.getRoles() == null) {
+            return codes;
+        }
+        for (Role role : user.getRoles()) {
+            if (role.getCode() != null && !role.getCode().isBlank()) {
+                codes.add(role.getCode());
+            }
+            if (role.getName() != null && !role.getName().isBlank()) {
+                codes.add(role.getName());
+            }
+        }
+        return codes;
+    }
+
     @Override
     public boolean isProcessCompleted(String processInstanceId) {
         if (processInstanceId == null || processInstanceId.trim().isEmpty()) {

@@ -22,7 +22,8 @@ public class HttpUtil {
      * 5. HTTP_X_FORWARDED_FOR（另一个自定义代理头）
      * 6. request.getRemoteAddr()（直接连接IP）
      * 
-     * 如果存在多个IP（用逗号分隔），取第一个IP
+     * 仅当直连地址是回环或内网（请求经过本机反向代理）时才采信转发头。
+     * 多个 IP 时取最后一个，因为反向代理会把真实客户端追加在末尾，前面的值可以由调用方伪造。
      * 
      * @param request HTTP请求对象
      * @return 客户端IP地址，如果无法获取则返回 null
@@ -32,7 +33,12 @@ public class HttpUtil {
             return null;
         }
         
-        String ip = request.getHeader("X-Forwarded-For");
+        String remote = request.getRemoteAddr();
+        if (!isTrustedProxy(remote)) {
+            return remote;
+        }
+
+        String ip = lastForwardedAddress(request.getHeader("X-Forwarded-For"));
         if (!isValidIp(ip)) {
             ip = request.getHeader("Proxy-Client-IP");
         }
@@ -43,18 +49,40 @@ public class HttpUtil {
             ip = request.getHeader("HTTP_CLIENT_IP");
         }
         if (!isValidIp(ip)) {
-            ip = request.getHeader("HTTP_X_FORWARDED_FOR");
+            ip = lastForwardedAddress(request.getHeader("HTTP_X_FORWARDED_FOR"));
         }
         if (!isValidIp(ip)) {
-            ip = request.getRemoteAddr();
+            ip = remote;
         }
-        
-        // 处理多IP的情况，取第一个IP
-        if (ip != null && ip.contains(",")) {
-            ip = ip.split(",")[0].trim();
-        }
-        
         return ip;
+    }
+
+    private static String lastForwardedAddress(String header) {
+        if (!isValidIp(header)) {
+            return header;
+        }
+        String[] parts = header.split(",");
+        for (int i = parts.length - 1; i >= 0; i--) {
+            String candidate = parts[i].trim();
+            if (isValidIp(candidate)) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    private static boolean isTrustedProxy(String remoteAddr) {
+        if (!StringUtils.hasText(remoteAddr)) {
+            return false;
+        }
+        try {
+            java.net.InetAddress address = java.net.InetAddress.getByName(remoteAddr);
+            return address.isLoopbackAddress()
+                    || address.isSiteLocalAddress()
+                    || address.isLinkLocalAddress();
+        } catch (Exception e) {
+            return false;
+        }
     }
     
     /**

@@ -155,8 +155,7 @@ public class GlobalExceptionHandler {
             ? e.getMessage() 
             : "数据验证失败";
         
-        // AJAX请求返回JSON
-        if (isAjaxRequest(request)) {
+        if (isApiRequest(request) || isAjaxRequest(request)) {
             ErrorResponse errorResponse = new ErrorResponse(
                 HttpStatus.BAD_REQUEST.value(),
                 "ValidationError",
@@ -165,16 +164,8 @@ public class GlobalExceptionHandler {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
         }
         
-        // 普通请求重定向并显示错误信息
         redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
-        
-        // 根据请求路径决定重定向位置
-        String referer = request.getHeader("Referer");
-        if (referer != null && !referer.isEmpty()) {
-            return "redirect:" + referer;
-        }
-        
-        return "redirect:/";
+        return safeRefererRedirect(request);
     }
     
     /**
@@ -266,8 +257,7 @@ public class GlobalExceptionHandler {
             ? e.getMessage() 
             : "参数错误";
         
-        // AJAX请求返回JSON
-        if (isAjaxRequest(request)) {
+        if (isApiRequest(request) || isAjaxRequest(request)) {
             ErrorResponse errorResponse = new ErrorResponse(
                 HttpStatus.BAD_REQUEST.value(),
                 "IllegalArgument",
@@ -277,13 +267,36 @@ public class GlobalExceptionHandler {
         }
         
         redirectAttributes.addFlashAttribute("errorMessage", errorMessage);
-        
-        String referer = request.getHeader("Referer");
-        if (referer != null && !referer.isEmpty()) {
-            return "redirect:" + referer;
+        return safeRefererRedirect(request);
+    }
+
+    private String safeRefererRedirect(HttpServletRequest request) {
+        if (request == null) {
+            return "redirect:/";
         }
-        
-        return "redirect:/";
+        String referer = request.getHeader("Referer");
+        if (referer == null || referer.isBlank()) {
+            return "redirect:/";
+        }
+        try {
+            java.net.URI uri = java.net.URI.create(referer);
+            if (uri.getHost() != null && request.getServerName() != null
+                    && !uri.getHost().equalsIgnoreCase(request.getServerName())) {
+                return "redirect:/";
+            }
+            String path = uri.getRawPath();
+            if (path == null || path.isEmpty() || path.charAt(0) != '/' || path.startsWith("//")
+                    || path.indexOf('\\') >= 0 || path.indexOf(':') >= 0) {
+                return "redirect:/";
+            }
+            String query = uri.getRawQuery();
+            if (query != null && (query.indexOf('\r') >= 0 || query.indexOf('\n') >= 0)) {
+                query = null;
+            }
+            return "redirect:" + path + (query != null ? "?" + query : "");
+        } catch (Exception e) {
+            return "redirect:/";
+        }
     }
     
     /**
