@@ -82,6 +82,18 @@ class PasswordExpirationFilterTest {
         AtomicBoolean loginContinued = new AtomicBoolean(false);
         filter.doFilter(login, new MockHttpServletResponse(), (req, res) -> loginContinued.set(true));
         assertTrue(loginContinued.get());
+
+        MockHttpServletRequest terms = new MockHttpServletRequest("GET", "/api/v1/terms-rules");
+        terms.setServletPath("/api/v1/terms-rules");
+        AtomicBoolean termsContinued = new AtomicBoolean(false);
+        filter.doFilter(terms, new MockHttpServletResponse(), (req, res) -> termsContinued.set(true));
+        assertTrue(termsContinued.get());
+
+        MockHttpServletRequest cms = new MockHttpServletRequest("GET", "/api/v1/cms/site");
+        cms.setServletPath("/api/v1/cms/site");
+        AtomicBoolean cmsContinued = new AtomicBoolean(false);
+        filter.doFilter(cms, new MockHttpServletResponse(), (req, res) -> cmsContinued.set(true));
+        assertTrue(cmsContinued.get());
     }
 
     @Test

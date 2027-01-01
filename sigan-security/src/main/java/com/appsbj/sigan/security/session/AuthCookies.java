@@ -8,8 +8,8 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.util.StringUtils;
 
 /**
- * 管理端会话 Cookie。HttpOnly，避免脚本读取访问令牌。
- * 小程序仍通过 Authorization 头传递令牌。
+ * 管理端和小程序会话 Cookie。HttpOnly，避免脚本读取访问令牌。
+ * 旧客户端仍可通过 Authorization 头传递令牌。
  */
 public final class AuthCookies {
 

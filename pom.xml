@@ -66,19 +66,19 @@
         <!-- Boot 4.2.1 代际：全模块统一 2.0.0（1.x=Boot3 / 2.x=Boot4） -->
         <sigan.base.version>2.0.0</sigan.base.version>
         <sigan.security.api.version>2.0.0</sigan.security.api.version>
-        <sigan.security.version>2.1.0</sigan.security.version>
+        <sigan.security.version>2.2.0</sigan.security.version>
         <sigan.user.api.version>2.0.0</sigan.user.api.version>
-        <sigan.user.version>2.0.0</sigan.user.version>
-        <sigan.workflow.version>2.0.0</sigan.workflow.version>
+        <sigan.user.version>2.1.0</sigan.user.version>
+        <sigan.workflow.version>2.1.0</sigan.workflow.version>
         <sigan.system.version>2.0.0</sigan.system.version>
         <sigan.util.core.version>2.0.0</sigan.util.core.version>
-        <sigan.util.http.version>2.0.0</sigan.util.http.version>
-        <sigan.util.xml.version>2.0.0</sigan.util.xml.version>
+        <sigan.util.http.version>2.1.0</sigan.util.http.version>
+        <sigan.util.xml.version>2.1.0</sigan.util.xml.version>
         <sigan.util.json.version>2.0.0</sigan.util.json.version>
         <sigan.util.redis.version>2.1.0</sigan.util.redis.version>
         <sigan.util.mail.version>2.0.0</sigan.util.mail.version>
         <sigan.util.encrypt.version>2.0.0</sigan.util.encrypt.version>
-        <sigan.web.version>2.0.0</sigan.web.version>
+        <sigan.web.version>2.1.0</sigan.web.version>
 
 
         <spring.boot.version>4.2.1</spring.boot.version>
@@ -371,6 +371,7 @@
                             <publishingServerId>central</publishingServerId>
                             <autoPublish>false</autoPublish>
                             <waitUntil>validated</waitUntil>
+                            <ignorePublishedComponents>true</ignorePublishedComponents>
                         </configuration>
                     </plugin>
                 </plugins>

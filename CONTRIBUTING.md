@@ -14,7 +14,7 @@ mvn test
 mvn install
 ```
 
-产品仓 [XrSigan](https://github.com/mengfanpp/XrSigan) 依赖本库。`2.0.0` 已发布到 Maven Central，使用已发布版本时不必先安装；修改核心模块后请先跑测试并 `mvn install`，再构建 `XrSigan-server`。
+产品仓 [XrSigan](https://github.com/mengfanpp/XrSigan) 依赖本库。已发布版本在 Maven Central，使用已发布版本时不必先安装；修改核心模块后请先跑测试并 `mvn install`，再构建 `XrSigan-server`。
 
 ## 提交
 
