@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 /**
  * 流程管理模块开关（默认关闭）。
  * <p>
- * 启用方式：{@code app.workflow.enabled=true}，并执行 init_workflow.sql（见 docs/db/WORKFLOW_MODULE.md）。
+ * 启用方式：{@code app.workflow.enabled=true}，并执行 init_workflow.sql（见产品仓 docs/features/工作流.md）。
  *
  * @author XrSigan
  * @version 2.0.0
